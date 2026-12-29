@@ -15,6 +15,7 @@ public class BombaAlquimica : MonoBehaviour
 
     private Vector2 _direcao = Vector2.right;
     private float _tempoDecorrido;
+    private float _tempoFusivelAtual;
     private float _proximaFaisca;
     private bool _explodiu;
     private Vector3 _escalaBase = Vector3.one;
@@ -28,12 +29,14 @@ public class BombaAlquimica : MonoBehaviour
             if (col.radius <= 0.01f) col.radius = 0.28f;
         }
         _escalaBase = transform.localScale;
+        _tempoFusivelAtual = _tempoFusivel;
     }
 
-    public void Inicializar(Vector2 direcao, Sprite spriteOverride = null)
+    public void Inicializar(Vector2 direcao, Sprite spriteOverride = null, float duracaoFusivelOverride = -1f)
     {
         _direcao = direcao.sqrMagnitude > 0.001f ? direcao.normalized : Vector2.right;
         _tempoDecorrido = 0f;
+        _tempoFusivelAtual = duracaoFusivelOverride > 0.08f ? duracaoFusivelOverride : _tempoFusivel;
         _explodiu = false;
 
         SpriteRenderer sr = GetComponent<SpriteRenderer>();
@@ -52,7 +55,8 @@ public class BombaAlquimica : MonoBehaviour
         if (_explodiu) return;
 
         _tempoDecorrido += Time.deltaTime;
-        float p = Mathf.Clamp01(_tempoDecorrido / Mathf.Max(0.1f, _tempoFusivel));
+        float duracao = Mathf.Max(0.1f, _tempoFusivelAtual);
+        float p = Mathf.Clamp01(_tempoDecorrido / duracao);
 
         // Movimento suave com leve desaceleração e arco visual (escala)
         float fatorVel = Mathf.Lerp(1.1f, 0.55f, p);
@@ -68,7 +72,7 @@ public class BombaAlquimica : MonoBehaviour
             EfeitosVisuais2D.CriarBurstParticulas(transform.position, new Color(1f, 0.72f, 0.22f, 0.95f), 2, 1.3f);
         }
 
-        if (_tempoDecorrido >= _tempoFusivel)
+        if (_tempoDecorrido >= duracao)
         {
             Explodir();
         }
@@ -137,10 +141,11 @@ public class BombaAlquimica : MonoBehaviour
         }
 
         SFXManager.Instance?.TocarExplosaoBomba();
-        EfeitosVisuais2D.CriarOndaExplosao(transform.position, _raioExplosao, new Color(1f, 0.62f, 0.18f, 0.85f), 0.25f);
-        EfeitosVisuais2D.CriarBurstParticulas(transform.position, new Color(1f, 0.45f, 0.12f, 1f), 22, 4.4f);
+        CameraFollow.AcionarTremor(0.16f, 0.18f);
+        EfeitosVisuais2D.CriarExplosaoArea(transform.position, _raioExplosao);
+        EfeitosVisuais2D.CriarBurstParticulas(transform.position, new Color(1f, 0.45f, 0.12f, 1f), 24, 4.6f);
         EfeitosVisuais2D.CriarBurstParticulas(transform.position, new Color(0.45f, 0.94f, 1f, 1f), 14, 3.6f);
-        EfeitosVisuais2D.CriarBurstParticulas(transform.position, new Color(1f, 0.92f, 0.36f, 1f), 12, 3.0f);
+        EfeitosVisuais2D.CriarBurstParticulas(transform.position, new Color(1f, 0.92f, 0.36f, 1f), 14, 3.2f);
 
         Destroy(gameObject);
     }

@@ -98,6 +98,7 @@ public class HUDReceita : MonoBehaviour
         Caldeirao.OnReceitaCompleta += AoCompletarReceita;
         RecursoMineravel.OnAvisoJogador += ExibirAvisoTemporario;
         PlayerAcoes.OnPromptInteracaoAlterado += AoAlterarPromptInteracao;
+        PlayerAcoes.OnEstadoBombaAlterado += AoAlterarEstadoBomba;
     }
 
     private void OnDisable()
@@ -112,6 +113,7 @@ public class HUDReceita : MonoBehaviour
         Caldeirao.OnReceitaCompleta -= AoCompletarReceita;
         RecursoMineravel.OnAvisoJogador -= ExibirAvisoTemporario;
         PlayerAcoes.OnPromptInteracaoAlterado -= AoAlterarPromptInteracao;
+        PlayerAcoes.OnEstadoBombaAlterado -= AoAlterarEstadoBomba;
     }
 
     private void Start()
@@ -155,7 +157,7 @@ public class HUDReceita : MonoBehaviour
             {
                 if (PlayerAcoes.Instance != null)
                 {
-                    PlayerAcoes.Instance.TentarArremessarBomba(false);
+                    PlayerAcoes.Instance.AlternarSegurarBomba();
                 }
             });
         }
@@ -182,6 +184,12 @@ public class HUDReceita : MonoBehaviour
     {
         AtualizarPainelTatico();
         AtualizarRotuloHotbar();
+    }
+
+    private void AoAlterarEstadoBomba(bool _)
+    {
+        AtualizarHotbar();
+        AtualizarPainelTatico();
     }
 
     private void VincularCliquesHotbar()
@@ -391,13 +399,14 @@ public class HUDReceita : MonoBehaviour
     {
         InventarioAlquimista inv = InventarioAlquimista.Instance;
         int slotSelecionado = HotbarAlquimista.Instance != null ? HotbarAlquimista.Instance.SlotAtual : 0;
+        bool segurandoBomba = PlayerAcoes.Instance != null && PlayerAcoes.Instance.SegurandoBomba;
 
         if (_fundosSlots != null)
         {
             for (int i = 0; i < _fundosSlots.Length; i++)
             {
                 if (_fundosSlots[i] == null) continue;
-                bool ativo = (i == slotSelecionado);
+                bool ativo = !segurandoBomba && (i == slotSelecionado);
                 _fundosSlots[i].sprite = ativo ? _spriteSlotSelecionado : _spriteSlotNormal;
                 _fundosSlots[i].transform.localScale = ativo ? Vector3.one * 1.07f : Vector3.one;
             }
@@ -438,9 +447,10 @@ public class HUDReceita : MonoBehaviour
     {
         if (_txtItemSelecionado == null) return;
 
-        string nome = HotbarAlquimista.Instance != null
-            ? HotbarAlquimista.Instance.ObterNomeSlotAtual()
-            : "Mãos";
+        bool segurandoBomba = PlayerAcoes.Instance != null && PlayerAcoes.Instance.SegurandoBomba;
+        string nome = segurandoBomba
+            ? "Bomba Alquímica (Clique lançar • R cancelar)"
+            : (HotbarAlquimista.Instance != null ? HotbarAlquimista.Instance.ObterNomeSlotAtual() : "Mãos");
 
         if (_playerMovementCache == null) _playerMovementCache = FindAnyObjectByType<PlayerMovement>();
         if (_playerMovementCache != null && _playerMovementCache.BuffVelocidadeAtivo)
@@ -463,7 +473,16 @@ public class HUDReceita : MonoBehaviour
         int bombas = inv != null ? inv.BombasAlquimicas : 0;
         int escudos = inv != null ? inv.EscudosElementais : 0;
         int cargasAtivas = PlayerVida.Instance != null ? PlayerVida.Instance.CargasEscudo : 0;
+        bool segurandoBomba = PlayerAcoes.Instance != null && PlayerAcoes.Instance.SegurandoBomba;
 
+        if (_fundoSlotBomba != null)
+        {
+            _fundoSlotBomba.sprite = segurandoBomba && _spriteSlotSelecionado != null
+                ? _spriteSlotSelecionado
+                : _spriteSlotNormal;
+            _fundoSlotBomba.color = segurandoBomba ? new Color(1f, 0.86f, 0.56f, 1f) : Color.white;
+            _fundoSlotBomba.transform.localScale = segurandoBomba ? Vector3.one * 1.07f : Vector3.one;
+        }
         if (_iconeSlotBomba != null)
         {
             _iconeSlotBomba.color = bombas > 0 ? Color.white : new Color(1f, 1f, 1f, 0.35f);

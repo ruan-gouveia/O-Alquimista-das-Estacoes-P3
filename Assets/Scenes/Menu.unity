@@ -516,7 +516,7 @@ MonoBehaviour:
     / Clique Esquerdo : Minerar, Atacar ou Usar item equipado\n\u2022 E : Colher
     Arbustos, abrir Bancada Alqu\xEDmica ou Reparar Pontes\n\u2022 F : Cura r\xE1pida
     (Po\xE7\xE3o +2 HP ou Fruta +1 HP)   |   Q : Elixir de Velocidade (+50% por 10s)\n\u2022
-    R / Clique Direito : Bomba Alqu\xEDmica (dano em \xE1rea e minera\xE7\xE3o)  
+    R : Segurar Bomba Alqu\xEDmica (Clique para lan\xE7ar e explodir em \xE1rea)  
     |   C : Escudo Elemental (2 hits)\n\u2022 ESC : Pausar / Fechar Bancada\n\nOBJETIVO:
     Colete recursos, forje ferramentas e itens t\xE1ticos, sele Fendas e conclua
     o Caldeir\xE3o nas 5 ilhas!"
@@ -3990,63 +3990,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1439837382}
   m_CullTransparentMesh: 1
---- !u!1001 &1446600340
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4788194753646504741, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_Name
-      value: SFXManager
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
 --- !u!1 &1454305707
 GameObject:
   m_ObjectHideFlags: 0
@@ -5195,6 +5138,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1765002255}
   m_CullTransparentMesh: 1
+--- !u!1001 &1844601579
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4788194753646504741, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_Name
+      value: SFXManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
 --- !u!1 &1846019404
 GameObject:
   m_ObjectHideFlags: 0
@@ -5772,4 +5772,4 @@ SceneRoots:
   - {fileID: 1141982866}
   - {fileID: 300750071}
   - {fileID: 1178849902}
-  - {fileID: 1446600340}
+  - {fileID: 1844601579}

@@ -9,6 +9,7 @@ public class PlayerAcoes : MonoBehaviour
 {
     public static PlayerAcoes Instance { get; private set; }
     public static event Action<string> OnPromptInteracaoAlterado;
+    public static event Action<bool> OnEstadoBombaAlterado;
 
     [Header("Interação (Tecla E)")]
     [SerializeField] private float _raioInteracao = 1.75f;
@@ -43,8 +44,12 @@ public class PlayerAcoes : MonoBehaviour
     private SpriteRenderer _srFerramenta;
     private float _proximoAtaquePermitido;
     private float _proximaBombaPermitida;
+    private float _proximaFaiscaMao;
     private bool _emSwing;
+    private bool _segurandoBomba;
     private string _ultimoPrompt = string.Empty;
+
+    public bool SegurandoBomba => _segurandoBomba;
 
     private void Awake()
     {
@@ -91,6 +96,11 @@ public class PlayerAcoes : MonoBehaviour
 
     private void AoAlterarSlot(int _)
     {
+        if (_segurandoBomba)
+        {
+            DefinirSegurandoBomba(false);
+            return;
+        }
         AtualizarVisualMao();
     }
 
@@ -116,22 +126,35 @@ public class PlayerAcoes : MonoBehaviour
             if (teclado.fKey.wasPressedThisFrame) TentarCurarAtalhoF();
             if (teclado.qKey.wasPressedThisFrame) TentarUsarElixirVelocidade();
             if (teclado.cKey.wasPressedThisFrame) TentarAtivarEscudoElemental();
+            if (teclado.rKey.wasPressedThisFrame) AlternarSegurarBomba();
+        }
+
+        if (_segurandoBomba && _visualFerramenta != null && _visualFerramenta.gameObject.activeSelf && Time.time >= _proximaFaiscaMao)
+        {
+            _proximaFaiscaMao = Time.time + 0.16f;
+            EfeitosVisuais2D.CriarBurstParticulas(_visualFerramenta.position + Vector3.up * 0.16f, new Color(1f, 0.76f, 0.24f, 0.9f), 2, 1.0f);
         }
 
         if (BancadaCraft.PainelAberto) return;
 
         bool cliqueSobreUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+        bool cliqueMouse = !cliqueSobreUI && mouse != null && (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame);
+        bool espaco = teclado != null && teclado.spaceKey.wasPressedThisFrame;
 
-        bool pediuBombaTeclado = teclado != null && teclado.rKey.wasPressedThisFrame;
-        bool pediuBombaMouse = !cliqueSobreUI && mouse != null && mouse.rightButton.wasPressedThisFrame;
-        if (pediuBombaTeclado || pediuBombaMouse)
+        if (_segurandoBomba)
         {
-            TentarArremessarBomba(true);
+            if (cliqueMouse)
+            {
+                TentarArremessarBomba(true);
+            }
+            else if (espaco)
+            {
+                TentarArremessarBomba(false);
+            }
+            return;
         }
 
-        bool pediuAcao =
-            (teclado != null && teclado.spaceKey.wasPressedThisFrame) ||
-            (!cliqueSobreUI && mouse != null && mouse.leftButton.wasPressedThisFrame);
+        bool pediuAcao = espaco || (!cliqueSobreUI && mouse != null && mouse.leftButton.wasPressedThisFrame);
 
         if (pediuAcao && Time.time >= _proximoAtaquePermitido)
         {
@@ -305,6 +328,51 @@ public class PlayerAcoes : MonoBehaviour
         }
     }
 
+    public void AlternarSegurarBomba()
+    {
+        if (Time.timeScale <= 0f) return;
+        if (_playerVida != null && _playerVida.EstaMorto) return;
+
+        if (_segurandoBomba)
+        {
+            DefinirSegurandoBomba(false);
+            SFXManager.Instance?.TocarBotao();
+            return;
+        }
+
+        InventarioAlquimista inv = InventarioAlquimista.Instance;
+        if (inv == null || inv.BombasAlquimicas <= 0)
+        {
+            RecursoMineravel.EmitirAviso("Sem Bombas Alquímicas! Crie na Bancada (2 Cristais, 2 Pedras, 1 Essência).");
+            return;
+        }
+
+        DefinirSegurandoBomba(true);
+        SFXManager.Instance?.TocarBotao();
+        RecursoMineravel.EmitirAviso("Bomba Alquímica na mão! Clique com o mouse para lançar.");
+    }
+
+    public void DefinirSegurandoBomba(bool segurando)
+    {
+        bool novoValor = segurando;
+        if (novoValor)
+        {
+            InventarioAlquimista inv = InventarioAlquimista.Instance;
+            if (inv == null || inv.BombasAlquimicas <= 0) novoValor = false;
+        }
+
+        if (_segurandoBomba == novoValor)
+        {
+            AtualizarVisualMao();
+            return;
+        }
+
+        _segurandoBomba = novoValor;
+        AtualizarVisualMao();
+        AtualizarPosicaoMaoIdle();
+        OnEstadoBombaAlterado?.Invoke(_segurandoBomba);
+    }
+
     public void TentarArremessarBomba(bool mirarCursor = true)
     {
         if (Time.timeScale <= 0f || BancadaCraft.PainelAberto) return;
@@ -316,12 +384,14 @@ public class PlayerAcoes : MonoBehaviour
 
         if (!inv.ConsumirBombaAlquimica())
         {
+            DefinirSegurandoBomba(false);
             RecursoMineravel.EmitirAviso("Sem Bombas Alquímicas! Crie na Bancada (2 Cristais, 2 Pedras, 1 Essência).");
             return;
         }
 
         _proximaBombaPermitida = Time.time + _cooldownBomba;
-        Vector2 direcao = ObterDirecaoArremessoBomba(mirarCursor);
+        Vector2 direcao = ObterDirecaoArremessoBomba(mirarCursor, out float distanciaAlvo);
+        float fusivel = distanciaAlvo > 0f ? Mathf.Clamp(distanciaAlvo / 6.2f, 0.18f, 0.48f) : 0.45f;
 
         if (_srPlayer != null)
         {
@@ -350,10 +420,19 @@ public class PlayerAcoes : MonoBehaviour
         BombaAlquimica bomba = bombaGo.GetComponent<BombaAlquimica>();
         if (bomba != null)
         {
-            bomba.Inicializar(direcao, _spriteBombaAlquimica);
+            bomba.Inicializar(direcao, _spriteBombaAlquimica, fusivel);
         }
 
         (_playerAudio ??= PlayerAudio.ObterOuAdicionar(gameObject))?.PlayAttackSound();
+
+        if (inv.BombasAlquimicas <= 0)
+        {
+            DefinirSegurandoBomba(false);
+        }
+        else
+        {
+            AtualizarVisualMao();
+        }
     }
 
     public void TentarAtivarEscudoElemental()
@@ -383,8 +462,9 @@ public class PlayerAcoes : MonoBehaviour
         }
     }
 
-    private Vector2 ObterDirecaoArremessoBomba(bool mirarCursor)
+    private Vector2 ObterDirecaoArremessoBomba(bool mirarCursor, out float distanciaAlvo)
     {
+        distanciaAlvo = -1f;
         if (mirarCursor && Mouse.current != null && Camera.main != null)
         {
             Vector2 tela = Mouse.current.position.ReadValue();
@@ -392,9 +472,11 @@ public class PlayerAcoes : MonoBehaviour
             {
                 Vector3 mundo = Camera.main.ScreenToWorldPoint(new Vector3(tela.x, tela.y, Mathf.Abs(Camera.main.transform.position.z)));
                 Vector2 dirMouse = (Vector2)mundo - (Vector2)transform.position;
-                if (dirMouse.sqrMagnitude > 0.06f)
+                float dist = dirMouse.magnitude;
+                if (dist > 0.25f)
                 {
-                    return dirMouse.normalized;
+                    distanciaAlvo = Mathf.Clamp(dist, 1.2f, 4.2f);
+                    return dirMouse / dist;
                 }
             }
         }
@@ -475,11 +557,22 @@ public class PlayerAcoes : MonoBehaviour
     {
         ehConsumivel = false;
         InventarioAlquimista inv = InventarioAlquimista.Instance;
+        if (inv == null) return null;
+
+        if (_segurandoBomba)
+        {
+            if (inv.BombasAlquimicas > 0)
+            {
+                ehConsumivel = true;
+                return _spriteBombaAlquimica;
+            }
+            _segurandoBomba = false;
+            OnEstadoBombaAlterado?.Invoke(false);
+        }
+
         TipoSlotHotbar slot = HotbarAlquimista.Instance != null
             ? HotbarAlquimista.Instance.TipoSlotAtual
             : TipoSlotHotbar.Picareta;
-
-        if (inv == null) return null;
 
         switch (slot)
         {

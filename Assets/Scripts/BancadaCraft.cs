@@ -221,7 +221,7 @@ public class BancadaCraft : MonoBehaviour, IInteragivel
             inv.AdicionarBombaAlquimica(2);
             SFXManager.Instance?.TocarCraft();
             EfeitosVisuais2D.CriarBurstParticulas(transform.position, new Color(1f, 0.52f, 0.16f, 1f), 14, 2.7f);
-            RecursoMineravel.EmitirAviso("2 Bombas Alquímicas criadas! Use [R] ou Clique Direito.");
+            RecursoMineravel.EmitirAviso("2 Bombas Alquímicas criadas! Aperte [R] para segurar e clique para lançar.");
             AtualizarUI();
         }
         else
