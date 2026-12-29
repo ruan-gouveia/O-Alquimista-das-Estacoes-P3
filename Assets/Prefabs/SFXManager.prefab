@@ -152,3 +152,7 @@ MonoBehaviour:
   _sfxBotao: {fileID: 8300000, guid: 6878e5494684aab499556f71c9c2e535, type: 3}
   _sfxVitoria: {fileID: 8300000, guid: c3b82534e15df164486b49a80a4e0bdd, type: 3}
   _sfxDerrota: {fileID: 8300000, guid: a2bd1acf1ae9d6146b0e414cd54829ec, type: 3}
+  _sfxDash: {fileID: 8300000, guid: 0dc17895f4e76464f8e5a1728923767c, type: 3}
+  _sfxBombaExplosao: {fileID: 8300000, guid: 0a3706f33b129c647affbb2b0add051b, type: 3}
+  _sfxEscudoAtivar: {fileID: 8300000, guid: 35a124b84ae5a8047898754d43f935ea, type: 3}
+  _sfxEscudoQuebrar: {fileID: 8300000, guid: a5a14e0748cff7947913fbf71bac5267, type: 3}

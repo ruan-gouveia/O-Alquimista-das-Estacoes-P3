@@ -433,14 +433,14 @@ public static class GeradorUIEstacoes
                 if (t != null)
                 {
                     t.text =
-                        "• WASD / Setas : Mover o Alquimista\n" +
+                        "• WASD / Setas : Mover o Alquimista   |   Shift Esquerdo : Dash Alquímico (esquiva invulnerável)\n" +
                         "• 1 a 5 / Scroll / Clique na Hotbar : Trocar item (Picareta, Espada, Fruta, Poção de Vida, Elixir)\n" +
                         "• Espaço / Clique Esquerdo : Minerar, Atacar ou Usar item equipado\n" +
                         "• E : Colher Arbustos, abrir Bancada Alquímica ou Reparar Pontes\n" +
                         "• F : Cura rápida (Poção +2 HP ou Fruta +1 HP)   |   Q : Elixir de Velocidade (+50% por 10s)\n" +
+                        "• R / Clique Direito : Bomba Alquímica (dano em área e mineração)   |   C : Escudo Elemental (2 hits)\n" +
                         "• ESC : Pausar / Fechar Bancada\n\n" +
-                        "OBJETIVO: Colete recursos, forje ferramentas, sele Fendas Elementais e conclua\n" +
-                        "as 3 etapas + Fervura Final do Caldeirão nas 5 ilhas!";
+                        "OBJETIVO: Colete recursos, forje ferramentas e itens táticos, sele Fendas e conclua o Caldeirão nas 5 ilhas!";
                     EstilizarTextoUI(t, 19, FontStyle.Bold, new Color(0.98f, 0.95f, 0.87f, 1f), true, false);
                     t.lineSpacing = 1.15f;
                     t.resizeTextForBestFit = true;

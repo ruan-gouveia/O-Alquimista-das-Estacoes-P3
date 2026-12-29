@@ -455,10 +455,17 @@ public class InimigoElemental : MonoBehaviour
 
         if (playerVida != null && !playerVida.EstaMorto)
         {
+            if (playerVida.EstaEmDash)
+            {
+                playerVida.TomarDano(_dano);
+                return;
+            }
+
+            bool escudoEstavaAtivo = playerVida.EscudoAtivo;
             _proximoAtaquePermitido = Time.time + _tempoRecargaAtaque;
             playerVida.TomarDano(_dano);
 
-            if (_comportamento == ComportamentoInimigo.EspectroGelo)
+            if (_comportamento == ComportamentoInimigo.EspectroGelo && !escudoEstavaAtivo)
             {
                 PlayerMovement pm = objeto.GetComponent<PlayerMovement>() ?? _alvoPlayer?.GetComponent<PlayerMovement>();
                 if (pm != null)

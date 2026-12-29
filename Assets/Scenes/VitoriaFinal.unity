@@ -1480,8 +1480,8 @@ MonoBehaviour:
     m_FontSize: 17
     m_FontStyle: 1
     m_BestFit: 1
-    m_MinSize: 13
-    m_MaxSize: 17
+    m_MinSize: 15
+    m_MaxSize: 21
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -2276,7 +2276,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1932330523}
   m_CullTransparentMesh: 1
---- !u!1001 &1947915887
+--- !u!1001 &2030944452
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -2491,5 +2491,5 @@ SceneRoots:
   - {fileID: 1641247777}
   - {fileID: 34560566}
   - {fileID: 300750071}
-  - {fileID: 1947915887}
   - {fileID: 1608158485}
+  - {fileID: 2030944452}

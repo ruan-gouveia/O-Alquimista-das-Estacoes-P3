@@ -111,6 +111,71 @@ public static class EfeitosVisuais2D
         anim.Iniciar(escalaInicial, escalaOvershoot, duracao, corParticula);
     }
 
+    public static void CriarFantasmaDash(Sprite sprite, Vector3 posicao, Vector3 escala, bool flipX, int sortingOrder, Color cor, float duracao = 0.16f)
+    {
+        if (sprite == null) return;
+
+        GameObject go = new GameObject("FantasmaDash2D");
+        go.transform.position = posicao;
+        go.transform.localScale = escala;
+
+        SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = sprite;
+        sr.flipX = flipX;
+        sr.color = cor;
+        sr.sortingOrder = sortingOrder - 1;
+
+        FantasmaFade2D fade = go.AddComponent<FantasmaFade2D>();
+        fade.Inicializar(sr, duracao);
+    }
+
+    public static void CriarOndaExplosao(Vector3 posicao, float raioFinal, Color cor, float duracao = 0.24f)
+    {
+        GameObject go = new GameObject("OndaExplosao2D");
+        go.transform.position = new Vector3(posicao.x, posicao.y, 0f);
+
+        SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = ObterSpriteAnel();
+        sr.color = cor;
+        sr.sortingOrder = 6950;
+
+        OndaExplosaoComportamento onda = go.AddComponent<OndaExplosaoComportamento>();
+        onda.Inicializar(sr, raioFinal, duracao);
+    }
+
+    private static Sprite _spriteAnel;
+
+    private static Sprite ObterSpriteAnel()
+    {
+        if (_spriteAnel != null) return _spriteAnel;
+
+        const int tam = 32;
+        Texture2D tex = new Texture2D(tam, tam, TextureFormat.RGBA32, false);
+        tex.filterMode = FilterMode.Point;
+        Color32[] pixels = new Color32[tam * tam];
+        for (int y = 0; y < tam; y++)
+        {
+            for (int x = 0; x < tam; x++)
+            {
+                float dx = (x - 15.5f) / 14.5f;
+                float dy = (y - 15.5f) / 14.5f;
+                float r = Mathf.Sqrt(dx * dx + dy * dy);
+                if (r <= 1.0f && r >= 0.72f)
+                {
+                    pixels[y * tam + x] = new Color32(255, 255, 255, 235);
+                }
+                else if (r < 0.72f)
+                {
+                    pixels[y * tam + x] = new Color32(255, 255, 255, 58);
+                }
+            }
+        }
+        tex.SetPixels32(pixels);
+        tex.Apply();
+        _spriteAnel = Sprite.Create(tex, new Rect(0, 0, tam, tam), new Vector2(0.5f, 0.5f), 16f);
+        return _spriteAnel;
+    }
+
     private static Material ObterMaterialParticula()
     {
         if (_materialParticula != null) return _materialParticula;
@@ -192,6 +257,71 @@ public class TextoFlutuanteComportamento : MonoBehaviour
         }
 
         if (_tempo >= Duracao)
+        {
+            Destroy(gameObject);
+        }
+    }
+}
+
+public class FantasmaFade2D : MonoBehaviour
+{
+    private SpriteRenderer _sr;
+    private Color _corInicial;
+    private float _duracao = 0.16f;
+    private float _tempo;
+
+    public void Inicializar(SpriteRenderer sr, float duracao)
+    {
+        _sr = sr;
+        _duracao = Mathf.Max(0.04f, duracao);
+        if (_sr != null) _corInicial = _sr.color;
+    }
+
+    private void Update()
+    {
+        _tempo += Time.deltaTime;
+        float p = Mathf.Clamp01(_tempo / _duracao);
+        if (_sr != null)
+        {
+            _sr.color = new Color(_corInicial.r, _corInicial.g, _corInicial.b, _corInicial.a * (1f - p));
+        }
+        if (_tempo >= _duracao)
+        {
+            Destroy(gameObject);
+        }
+    }
+}
+
+public class OndaExplosaoComportamento : MonoBehaviour
+{
+    private SpriteRenderer _sr;
+    private Color _corInicial;
+    private float _raioFinal = 2.2f;
+    private float _duracao = 0.24f;
+    private float _tempo;
+
+    public void Inicializar(SpriteRenderer sr, float raioFinal, float duracao)
+    {
+        _sr = sr;
+        _raioFinal = Mathf.Max(0.5f, raioFinal);
+        _duracao = Mathf.Max(0.08f, duracao);
+        if (_sr != null) _corInicial = _sr.color;
+        transform.localScale = Vector3.one * 0.25f;
+    }
+
+    private void Update()
+    {
+        _tempo += Time.deltaTime;
+        float p = Mathf.Clamp01(_tempo / _duracao);
+        float ease = 1f - Mathf.Pow(1f - p, 2f);
+        float escala = Mathf.Lerp(0.25f, _raioFinal * 1.05f, ease);
+        transform.localScale = new Vector3(escala, escala, 1f);
+
+        if (_sr != null)
+        {
+            _sr.color = new Color(_corInicial.r, _corInicial.g, _corInicial.b, _corInicial.a * (1f - p));
+        }
+        if (_tempo >= _duracao)
         {
             Destroy(gameObject);
         }
