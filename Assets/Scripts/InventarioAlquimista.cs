@@ -21,6 +21,10 @@ public class InventarioAlquimista : MonoBehaviour
     [SerializeField] private int _pocoesVida;
     [SerializeField] private int _pocoesVelocidade;
 
+    [Header("Consumíveis Táticos")]
+    [SerializeField] private int _bombasAlquimicas;
+    [SerializeField] private int _escudosElementais;
+
     [Header("Equipamento Inicial da Fase")]
     [SerializeField] private bool _iniciarComPicareta;
     [SerializeField] private bool _iniciarComEspada;
@@ -29,6 +33,8 @@ public class InventarioAlquimista : MonoBehaviour
     public bool TemEspada => _temEspada;
     public int PocoesVida => _pocoesVida;
     public int PocoesVelocidade => _pocoesVelocidade;
+    public int BombasAlquimicas => _bombasAlquimicas;
+    public int EscudosElementais => _escudosElementais;
 
     private void Awake()
     {
@@ -126,6 +132,36 @@ public class InventarioAlquimista : MonoBehaviour
     {
         if (_pocoesVelocidade <= 0) return false;
         _pocoesVelocidade--;
+        OnInventarioAlterado?.Invoke();
+        return true;
+    }
+
+    public void AdicionarBombaAlquimica(int quantidade = 2)
+    {
+        if (quantidade <= 0) return;
+        _bombasAlquimicas += quantidade;
+        OnInventarioAlterado?.Invoke();
+    }
+
+    public bool ConsumirBombaAlquimica()
+    {
+        if (_bombasAlquimicas <= 0) return false;
+        _bombasAlquimicas--;
+        OnInventarioAlterado?.Invoke();
+        return true;
+    }
+
+    public void AdicionarEscudoElemental(int quantidade = 1)
+    {
+        if (quantidade <= 0) return;
+        _escudosElementais += quantidade;
+        OnInventarioAlterado?.Invoke();
+    }
+
+    public bool ConsumirEscudoElemental()
+    {
+        if (_escudosElementais <= 0) return false;
+        _escudosElementais--;
         OnInventarioAlterado?.Invoke();
         return true;
     }

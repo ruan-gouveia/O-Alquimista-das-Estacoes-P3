@@ -35,9 +35,26 @@ public static partial class GeradorSpritesPixelArt
         GerarTilesSazonais(sobrescrever);
         GerarSpritesSazonaisEInimigos(sobrescrever);
         GerarPersonagensEInimigosAnimados(sobrescrever);
+        GerarItensTaticos(sobrescrever);
 
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
         ConfigurarImportacaoTodos();
+    }
+
+    [MenuItem("Alquimista/Gerar Sprites Taticos")]
+    public static void GerarSpritesTaticosMenu()
+    {
+        if (!Directory.Exists(PastaPixelArt)) Directory.CreateDirectory(PastaPixelArt);
+        if (!Directory.Exists(PastaUI)) Directory.CreateDirectory(PastaUI);
+
+        GerarItensTaticos(true);
+        AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+
+        ConfigurarImporter($"{PastaPixelArt}/Item_BombaAlquimica.png", 16f, Vector4.zero);
+        ConfigurarImporter($"{PastaPixelArt}/Item_EscudoElemental.png", 16f, Vector4.zero);
+        ConfigurarImporter($"{PastaPixelArt}/Aura_EscudoElemental.png", 24f, Vector4.zero);
+        ConfigurarImporter($"{PastaUI}/UI_IconeDash.png", 16f, Vector4.zero);
+        Debug.Log("[GeradorSpritesPixelArt] Sprites táticos (Bomba, Escudo, Aura e Dash) gerados com sucesso!");
     }
 
     private static void ConfigurarImportacaoTodos()
@@ -62,6 +79,7 @@ public static partial class GeradorSpritesPixelArt
                 nome.StartsWith("Esqueleto_") ||
                 nome.StartsWith("Espectro_") ||
                 nome.StartsWith("GolemMagma_") ||
+                nome.StartsWith("Aura_") ||
                 nome == "Slime_0" || nome == "Slime_1" || nome == "Slime_2")
             {
                 ppu = 24f;
@@ -1395,5 +1413,158 @@ public static partial class GeradorSpritesPixelArt
             ['h'] = new Color32(255, 224, 88, 255),
         };
         SalvarTexturaDeMapa(PastaPixelArt, "Tile_Lava_Vulcanica.png", aguaPadrao, palLavaVulc, sobrescrever);
+    }
+
+    // =========================================================================
+    // 6. ITENS TÁTICOS PIXEL ART (Bomba Alquímica, Escudo Elemental, Aura e Dash)
+    // =========================================================================
+    private static void GerarItensTaticos(bool sobrescrever)
+    {
+        // --- Item_BombaAlquimica.png (16x16): frasco esférico alquímico explosivo com pavio aceso ---
+        var palBomba = new Dictionary<char, Color32>
+        {
+            ['.'] = new Color32(0, 0, 0, 0),
+            ['k'] = new Color32(28, 16, 26, 255),
+            ['y'] = new Color32(255, 240, 118, 255),
+            ['o'] = new Color32(255, 134, 34, 255),
+            ['g'] = new Color32(226, 178, 64, 255),
+            ['m'] = new Color32(104, 52, 86, 255),
+            ['d'] = new Color32(62, 26, 54, 255),
+            ['r'] = new Color32(236, 58, 48, 255),
+            ['l'] = new Color32(255, 178, 92, 255),
+            ['w'] = new Color32(255, 250, 234, 255),
+        };
+        string[] mapaBomba = new string[]
+        {
+            ".........yoy....",
+            "........oywyo...",
+            "........k.yo....",
+            ".......kgk......",
+            ".....kkgggkk....",
+            "....kmmmmmmdk...",
+            "...kmllrrrrmdk..",
+            "..kmlwrrrrrmddk.",
+            "..kmllrrrorrddk.",
+            "..kmrrrooorrddk.",
+            "..kdmrrooorrddk.",
+            "...kdmrrrrdddk..",
+            "....kdmdddddK...".Replace('K', 'k'),
+            ".....kkkkkkk....",
+            "................",
+            "................"
+        };
+        SalvarTexturaDeMapa(PastaPixelArt, "Item_BombaAlquimica.png", mapaBomba, palBomba, sobrescrever);
+
+        // --- Item_EscudoElemental.png (16x16): escudo cristalino ciano com borda dourada e runa ---
+        var palEscudo = new Dictionary<char, Color32>
+        {
+            ['.'] = new Color32(0, 0, 0, 0),
+            ['k'] = new Color32(20, 28, 44, 255),
+            ['g'] = new Color32(242, 198, 72, 255),
+            ['h'] = new Color32(255, 236, 148, 255),
+            ['c'] = new Color32(56, 214, 248, 255),
+            ['b'] = new Color32(28, 138, 198, 255),
+            ['l'] = new Color32(158, 244, 255, 255),
+            ['w'] = new Color32(244, 255, 255, 255),
+        };
+        string[] mapaEscudo = new string[]
+        {
+            "................",
+            ".....kkkkkk.....",
+            "...kkhhgghhkk...",
+            "..khgllllccghk..",
+            "..kgllccccbbgk..",
+            "..kglccwwccbgk..",
+            "..kglcwllwcbgk..",
+            "..kgccwllwcbgk..",
+            "..kgcccwwccbgk..",
+            "...kgcccccbgk...",
+            "...kgcccbbbgk...",
+            "....kgcbbbgk....",
+            ".....kgbbgk.....",
+            "......kggk......",
+            ".......kk.......",
+            "................"
+        };
+        SalvarTexturaDeMapa(PastaPixelArt, "Item_EscudoElemental.png", mapaEscudo, palEscudo, sobrescrever);
+
+        // --- Aura_EscudoElemental.png (32x32, PPU 24): barreira translúcida circular com runas ---
+        {
+            Texture2D tex = CriarTexturaLimpa(32, 32);
+            Color32 anelExterno = new Color32(138, 244, 255, 215);
+            Color32 anelMedio = new Color32(52, 206, 246, 130);
+            Color32 preenchimento = new Color32(72, 218, 255, 42);
+            Color32 brilho = new Color32(244, 255, 255, 240);
+
+            for (int y = 0; y < 32; y++)
+            {
+                for (int x = 0; x < 32; x++)
+                {
+                    float dx = (x - 15.5f) / 14.2f;
+                    float dy = (y - 15.5f) / 14.2f;
+                    float r = Mathf.Sqrt(dx * dx + dy * dy);
+                    if (r > 1.02f) continue;
+
+                    if (r >= 0.90f)
+                    {
+                        SetPx(tex, x, y, anelExterno);
+                    }
+                    else if (r >= 0.78f)
+                    {
+                        SetPx(tex, x, y, anelMedio);
+                    }
+                    else
+                    {
+                        SetPx(tex, x, y, preenchimento);
+                    }
+                }
+            }
+
+            // 4 pontos brilhantes cardinais + 4 diagonais simulando runas orbitais
+            int[,] pontos =
+            {
+                {15, 30}, {16, 30}, {15, 1}, {16, 1},
+                {1, 15}, {1, 16}, {30, 15}, {30, 16},
+                {6, 25}, {25, 25}, {6, 6}, {25, 6}
+            };
+            for (int i = 0; i < pontos.GetLength(0); i++)
+            {
+                SetPx(tex, pontos[i, 0], pontos[i, 1], brilho);
+            }
+
+            SalvarTextura($"{PastaPixelArt}/Aura_EscudoElemental.png", tex, sobrescrever);
+        }
+
+        // --- UI_IconeDash.png (16x16): bota alada / rajada de vento alquímico ---
+        var palDash = new Dictionary<char, Color32>
+        {
+            ['.'] = new Color32(0, 0, 0, 0),
+            ['k'] = new Color32(20, 26, 40, 255),
+            ['c'] = new Color32(68, 224, 252, 255),
+            ['w'] = new Color32(236, 254, 255, 255),
+            ['g'] = new Color32(248, 206, 76, 255),
+            ['b'] = new Color32(126, 78, 44, 255),
+            ['d'] = new Color32(84, 48, 28, 255),
+        };
+        string[] mapaDash = new string[]
+        {
+            "................",
+            ".......kkkk.....",
+            "..ccc.kggggk....",
+            ".cwwwkbbbbbk....",
+            ".....kbbbbdk....",
+            ".cccckbbbbdk....",
+            "cwwwwkbbbbdk....",
+            "....kbbbbbdk....",
+            "..cckbbbbbbkk...",
+            ".cwwkbbbbbbbbk..",
+            "....kddddddddk..",
+            "....kkkkkkkkkk..",
+            "..ccc..ccc......",
+            "................",
+            "................",
+            "................"
+        };
+        SalvarTexturaDeMapa(PastaUI, "UI_IconeDash.png", mapaDash, palDash, sobrescrever);
     }
 }

@@ -71,6 +71,10 @@ public class ProjetilInimigo : MonoBehaviour
         if (other.CompareTag("Player") || other.GetComponent<PlayerVida>() != null)
         {
             PlayerVida playerVida = other.GetComponent<PlayerVida>() ?? PlayerVida.Instance;
+            if (playerVida != null && playerVida.EstaEmDash)
+            {
+                return;
+            }
             if (playerVida != null && !playerVida.EstaMorto)
             {
                 playerVida.TomarDano(_dano);

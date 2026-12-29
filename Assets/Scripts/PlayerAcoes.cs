@@ -31,12 +31,18 @@ public class PlayerAcoes : MonoBehaviour
     [SerializeField] private Sprite _spriteCorte;
     [SerializeField] private float _duracaoSwing = 0.16f;
 
+    [Header("Alquimia Tática (Bomba R/Clique Direito e Escudo C)")]
+    [SerializeField] private GameObject _prefabBombaAlquimica;
+    [SerializeField] private Sprite _spriteBombaAlquimica;
+    [SerializeField] private float _cooldownBomba = 0.35f;
+
     private PlayerMovement _playerMovement;
     private PlayerVida _playerVida;
     private PlayerAudio _playerAudio;
     private SpriteRenderer _srPlayer;
     private SpriteRenderer _srFerramenta;
     private float _proximoAtaquePermitido;
+    private float _proximaBombaPermitida;
     private bool _emSwing;
     private string _ultimoPrompt = string.Empty;
 
@@ -109,11 +115,20 @@ public class PlayerAcoes : MonoBehaviour
             if (teclado.eKey.wasPressedThisFrame) TentarInteragir();
             if (teclado.fKey.wasPressedThisFrame) TentarCurarAtalhoF();
             if (teclado.qKey.wasPressedThisFrame) TentarUsarElixirVelocidade();
+            if (teclado.cKey.wasPressedThisFrame) TentarAtivarEscudoElemental();
         }
 
         if (BancadaCraft.PainelAberto) return;
 
         bool cliqueSobreUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+
+        bool pediuBombaTeclado = teclado != null && teclado.rKey.wasPressedThisFrame;
+        bool pediuBombaMouse = !cliqueSobreUI && mouse != null && mouse.rightButton.wasPressedThisFrame;
+        if (pediuBombaTeclado || pediuBombaMouse)
+        {
+            TentarArremessarBomba(true);
+        }
+
         bool pediuAcao =
             (teclado != null && teclado.spaceKey.wasPressedThisFrame) ||
             (!cliqueSobreUI && mouse != null && mouse.leftButton.wasPressedThisFrame);
@@ -288,6 +303,108 @@ public class PlayerAcoes : MonoBehaviour
         {
             RecursoMineravel.EmitirAviso("Sem Elixir de Velocidade! Crie na Bancada (2 Frutas, 1 Cristal).");
         }
+    }
+
+    public void TentarArremessarBomba(bool mirarCursor = true)
+    {
+        if (Time.timeScale <= 0f || BancadaCraft.PainelAberto) return;
+        if (_playerVida != null && _playerVida.EstaMorto) return;
+        if (Time.time < _proximaBombaPermitida) return;
+
+        InventarioAlquimista inv = InventarioAlquimista.Instance;
+        if (inv == null) return;
+
+        if (!inv.ConsumirBombaAlquimica())
+        {
+            RecursoMineravel.EmitirAviso("Sem Bombas Alquímicas! Crie na Bancada (2 Cristais, 2 Pedras, 1 Essência).");
+            return;
+        }
+
+        _proximaBombaPermitida = Time.time + _cooldownBomba;
+        Vector2 direcao = ObterDirecaoArremessoBomba(mirarCursor);
+
+        if (_srPlayer != null)
+        {
+            if (direcao.x < -0.05f) _srPlayer.flipX = true;
+            else if (direcao.x > 0.05f) _srPlayer.flipX = false;
+        }
+
+        Vector3 posSpawn = transform.position + (Vector3)(direcao * 0.42f);
+        GameObject bombaGo;
+        if (_prefabBombaAlquimica != null)
+        {
+            bombaGo = Instantiate(_prefabBombaAlquimica, posSpawn, Quaternion.identity);
+        }
+        else
+        {
+            bombaGo = new GameObject("BombaAlquimica");
+            bombaGo.transform.position = posSpawn;
+            SpriteRenderer sr = bombaGo.AddComponent<SpriteRenderer>();
+            sr.sprite = _spriteBombaAlquimica;
+            CircleCollider2D col = bombaGo.AddComponent<CircleCollider2D>();
+            col.isTrigger = true;
+            col.radius = 0.28f;
+            bombaGo.AddComponent<BombaAlquimica>();
+        }
+
+        BombaAlquimica bomba = bombaGo.GetComponent<BombaAlquimica>();
+        if (bomba != null)
+        {
+            bomba.Inicializar(direcao, _spriteBombaAlquimica);
+        }
+
+        (_playerAudio ??= PlayerAudio.ObterOuAdicionar(gameObject))?.PlayAttackSound();
+    }
+
+    public void TentarAtivarEscudoElemental()
+    {
+        if (Time.timeScale <= 0f) return;
+        if (_playerVida == null) _playerVida = GetComponent<PlayerVida>();
+        if (_playerVida == null || _playerVida.EstaMorto) return;
+
+        if (_playerVida.CargasEscudo >= 2)
+        {
+            RecursoMineravel.EmitirAviso("Escudo Elemental já está com carga máxima!");
+            return;
+        }
+
+        InventarioAlquimista inv = InventarioAlquimista.Instance;
+        if (inv == null) return;
+
+        if (inv.EscudosElementais <= 0)
+        {
+            RecursoMineravel.EmitirAviso("Sem Escudos Elementais! Crie na Bancada (2 Cristais, 2 Madeiras, 1 Essência).");
+            return;
+        }
+
+        if (_playerVida.AtivarEscudoElemental(2))
+        {
+            inv.ConsumirEscudoElemental();
+        }
+    }
+
+    private Vector2 ObterDirecaoArremessoBomba(bool mirarCursor)
+    {
+        if (mirarCursor && Mouse.current != null && Camera.main != null)
+        {
+            Vector2 tela = Mouse.current.position.ReadValue();
+            if (tela.x >= 0f && tela.x <= Screen.width && tela.y >= 0f && tela.y <= Screen.height)
+            {
+                Vector3 mundo = Camera.main.ScreenToWorldPoint(new Vector3(tela.x, tela.y, Mathf.Abs(Camera.main.transform.position.z)));
+                Vector2 dirMouse = (Vector2)mundo - (Vector2)transform.position;
+                if (dirMouse.sqrMagnitude > 0.06f)
+                {
+                    return dirMouse.normalized;
+                }
+            }
+        }
+
+        if (_playerMovement != null && _playerMovement.UltimaDirecao.sqrMagnitude > 0.001f)
+        {
+            return _playerMovement.UltimaDirecao.normalized;
+        }
+
+        return Vector2.down;
     }
 
     private void TentarInteragir()

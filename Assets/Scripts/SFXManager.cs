@@ -18,6 +18,10 @@ public class SFXManager : MonoBehaviour
     [SerializeField] private AudioClip _sfxBotao;
     [SerializeField] private AudioClip _sfxVitoria;
     [SerializeField] private AudioClip _sfxDerrota;
+    [SerializeField] private AudioClip _sfxDash;
+    [SerializeField] private AudioClip _sfxBombaExplosao;
+    [SerializeField] private AudioClip _sfxEscudoAtivar;
+    [SerializeField] private AudioClip _sfxEscudoQuebrar;
 
     private void Awake()
     {
@@ -81,4 +85,9 @@ public class SFXManager : MonoBehaviour
     public void TocarBotao() => TocarSFX(_sfxBotao, 0.04f, 0.65f);
     public void TocarVitoria() => TocarSFX(_sfxVitoria, 0f, 0.95f);
     public void TocarDerrota() => TocarSFX(_sfxDerrota, 0f, 0.90f);
+    public void TocarDash() => TocarSFX(_sfxDash, 0.08f, 0.80f);
+    public void TocarExplosaoBomba() => TocarSFX(_sfxBombaExplosao, 0.06f, 0.95f);
+    public void TocarEscudoAtivar() => TocarSFX(_sfxEscudoAtivar, 0.04f, 0.84f);
+    public void TocarEscudoAbsorver() => TocarSFX(_sfxEscudoAtivar, 0.12f, 0.92f);
+    public void TocarEscudoQuebrar() => TocarSFX(_sfxEscudoQuebrar, 0.06f, 0.90f);
 }

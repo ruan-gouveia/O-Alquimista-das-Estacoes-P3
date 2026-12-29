@@ -59,6 +59,10 @@ public static class GeradorSFXComplementares
         SalvarWav("sfx_botao.wav", SintetizarBotao());
         SalvarWav("sfx_vitoria.wav", SintetizarVitoria());
         SalvarWav("sfx_derrota.wav", SintetizarDerrota());
+        SalvarWav("sfx_dash.wav", SintetizarDash());
+        SalvarWav("sfx_bomba_explosao.wav", SintetizarBombaExplosao());
+        SalvarWav("sfx_escudo_ativar.wav", SintetizarEscudoAtivar());
+        SalvarWav("sfx_escudo_quebrar.wav", SintetizarEscudoQuebrar());
     }
 
     private static float[] SintetizarColeta()
@@ -235,6 +239,81 @@ public static class GeradorSFXComplementares
         return samples;
     }
 
+    private static float[] SintetizarDash()
+    {
+        // Impulso curto de vento + brilho alquímico (~0.16s)
+        float duracao = 0.16f;
+        float[] samples = CriarBuffer(duracao);
+        double fase = 0;
+        var rng = new System.Random(314);
+        float filtro = 0f;
+        for (int i = 0; i < samples.Length; i++)
+        {
+            float p = (float)i / samples.Length;
+            float freq = Mathf.Lerp(540f, 1240f, p * p);
+            fase += 2.0 * Math.PI * freq / SampleRate;
+            float noise = (float)rng.NextDouble() * 2f - 1f;
+            filtro = Mathf.Lerp(filtro, noise, 0.25f);
+            float whoosh = filtro * Mathf.Sin(p * Mathf.PI) * 0.55f;
+            float shimmer = Mathf.Sin((float)fase) * Envelope(p, 0.08f) * Mathf.Exp(-p * 5.0f) * 0.36f;
+            samples[i] = (whoosh + shimmer) * 0.62f;
+        }
+        return samples;
+    }
+
+    private static float[] SintetizarBombaExplosao()
+    {
+        // Explosão retrô grave + estalo arcano (~0.34s)
+        float duracao = 0.34f;
+        float[] samples = CriarBuffer(duracao);
+        double fase = 0;
+        var rng = new System.Random(777);
+        float lowNoise = 0f;
+        for (int i = 0; i < samples.Length; i++)
+        {
+            float p = (float)i / samples.Length;
+            float freq = Mathf.Lerp(175f, 42f, Mathf.Pow(p, 0.55f));
+            fase += 2.0 * Math.PI * freq / SampleRate;
+            float rawNoise = (float)rng.NextDouble() * 2f - 1f;
+            lowNoise = Mathf.Lerp(lowNoise, rawNoise, 0.18f);
+            float boom = Triangle((float)(fase / (2.0 * Math.PI))) * Mathf.Exp(-p * 4.5f) * 0.68f;
+            float rumble = lowNoise * Mathf.Exp(-p * 4.0f) * 0.55f;
+            float crackle = rawNoise * Mathf.Exp(-p * 14f) * 0.35f;
+            float env = Envelope(p, 0.015f);
+            samples[i] = (boom + rumble + crackle) * env * 0.68f;
+        }
+        return samples;
+    }
+
+    private static float[] SintetizarEscudoAtivar()
+    {
+        // Acorde cristalino ascendente (G5 -> B5 -> D6 -> G6)
+        float[] notas = { 783.99f, 987.77f, 1174.66f, 1567.98f };
+        return SintetizarArpejo(notas, 0.06f, 0.44f, true);
+    }
+
+    private static float[] SintetizarEscudoQuebrar()
+    {
+        // Estilhaço cristalino descendente (~0.24s)
+        float duracao = 0.24f;
+        float[] samples = CriarBuffer(duracao);
+        double faseA = 0;
+        double faseB = 0;
+        var rng = new System.Random(909);
+        for (int i = 0; i < samples.Length; i++)
+        {
+            float p = (float)i / samples.Length;
+            float fA = Mathf.Lerp(1680f, 420f, p);
+            float fB = Mathf.Lerp(2120f, 640f, p);
+            faseA += 2.0 * Math.PI * fA / SampleRate;
+            faseB += 2.0 * Math.PI * fB / SampleRate;
+            float glass = (Mathf.Sin((float)faseA) * 0.45f + Mathf.Sin((float)faseB) * 0.30f) * Mathf.Exp(-p * 5.8f);
+            float burst = ((float)rng.NextDouble() * 2f - 1f) * Mathf.Exp(-p * 11f) * 0.35f;
+            samples[i] = (glass + burst) * Envelope(p, 0.02f) * 0.56f;
+        }
+        return samples;
+    }
+
     private static float[] SintetizarArpejo(float[] notas, float durNota, float amplitude, bool senoSuave)
     {
         float[] samples = CriarBuffer(notas.Length * durNota);
@@ -352,6 +431,10 @@ public static class GeradorSFXComplementares
         so.FindProperty("_sfxBotao").objectReferenceValue = CarregarClip("sfx_botao.wav");
         so.FindProperty("_sfxVitoria").objectReferenceValue = CarregarClip("sfx_vitoria.wav");
         so.FindProperty("_sfxDerrota").objectReferenceValue = CarregarClip("sfx_derrota.wav");
+        so.FindProperty("_sfxDash").objectReferenceValue = CarregarClip("sfx_dash.wav");
+        so.FindProperty("_sfxBombaExplosao").objectReferenceValue = CarregarClip("sfx_bomba_explosao.wav");
+        so.FindProperty("_sfxEscudoAtivar").objectReferenceValue = CarregarClip("sfx_escudo_ativar.wav");
+        so.FindProperty("_sfxEscudoQuebrar").objectReferenceValue = CarregarClip("sfx_escudo_quebrar.wav");
         so.ApplyModifiedPropertiesWithoutUndo();
 
         PrefabUtility.SaveAsPrefabAsset(root, CaminhoPrefabSFX);
@@ -435,13 +518,14 @@ public static class GeradorSFXComplementares
         }
 
         txt.text =
-            "• WASD / Setas : Mover o Alquimista\n" +
-            "• 1 a 5 / Scroll / Clique na Hotbar : Trocar item (Picareta, Espada, Fruta, Poção de Vida, Elixir de Velocidade)\n" +
+            "• WASD / Setas : Mover o Alquimista   |   Shift Esquerdo : Dash Alquímico (esquiva invulnerável)\n" +
+            "• 1 a 5 / Scroll / Clique na Hotbar : Trocar item (Picareta, Espada, Fruta, Poção de Vida, Elixir)\n" +
             "• Espaço / Clique Esquerdo : Minerar, Atacar ou Usar item equipado\n" +
             "• E : Colher Arbustos, abrir Bancada Alquímica ou Reparar Pontes\n" +
             "• F : Cura rápida (Poção +2 HP ou Fruta +1 HP)   |   Q : Elixir de Velocidade (+50% por 10s)\n" +
+            "• R / Clique Direito : Bomba Alquímica (dano em área e mineração)   |   C : Escudo Elemental (2 hits)\n" +
             "• ESC : Pausar / Fechar Bancada\n\n" +
-            "OBJETIVO: Colete recursos, forje ferramentas, sele Fendas Elementais e conclua as 3 etapas + Fervura Final do Caldeirão nas 5 ilhas!";
+            "OBJETIVO: Colete recursos, forje ferramentas e itens táticos, sele Fendas e conclua o Caldeirão nas 5 ilhas!";
 
         txt.resizeTextForBestFit = true;
         txt.resizeTextMinSize = 14;

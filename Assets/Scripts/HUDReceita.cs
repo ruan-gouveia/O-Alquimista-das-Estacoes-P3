@@ -56,6 +56,24 @@ public class HUDReceita : MonoBehaviour
     [SerializeField] private Text _textoAviso;
     [SerializeField] private float _duracaoAviso = 3.2f;
 
+    [Header("Indicador de Dash Alquímico")]
+    [SerializeField] private Image _imgIconeDash;
+    [SerializeField] private Image _imgBarraDash;
+    [SerializeField] private RectTransform _rtBarraDash;
+    [SerializeField] private Text _txtStatusDash;
+
+    [Header("Mini-Painel Tático (Bomba [R] e Escudo [C])")]
+    [SerializeField] private Image _fundoSlotBomba;
+    [SerializeField] private Image _iconeSlotBomba;
+    [SerializeField] private Text _txtQtdBomba;
+    [SerializeField] private Button _btnSlotBomba;
+    [SerializeField] private Image _fundoSlotEscudo;
+    [SerializeField] private Image _iconeSlotEscudo;
+    [SerializeField] private Text _txtQtdEscudo;
+    [SerializeField] private Text _txtCargasEscudoAtivo;
+    [SerializeField] private Button _btnSlotEscudo;
+
+    private PlayerMovement _playerMovementCache;
     private string _promptInteracaoAtual = string.Empty;
     private string _avisoTemporarioAtual = string.Empty;
     private float _tempoFimAviso;
@@ -65,11 +83,14 @@ public class HUDReceita : MonoBehaviour
     private void Awake()
     {
         VincularCliquesHotbar();
+        VincularCliquesTaticos();
     }
 
     private void OnEnable()
     {
         PlayerVida.OnVidaAlterada += AoAlterarVida;
+        PlayerVida.OnEscudoAlterado += AoAlterarEscudo;
+        PlayerMovement.OnDashIniciado += AoIniciarDash;
         InventarioAlquimista.OnInventarioAlterado += AtualizarHUD;
         InventarioAlquimista.OnFerramentaAlterada += AtualizarHUD;
         HotbarAlquimista.OnSlotAlterado += AoAlterarSlotHotbar;
@@ -82,6 +103,8 @@ public class HUDReceita : MonoBehaviour
     private void OnDisable()
     {
         PlayerVida.OnVidaAlterada -= AoAlterarVida;
+        PlayerVida.OnEscudoAlterado -= AoAlterarEscudo;
+        PlayerMovement.OnDashIniciado -= AoIniciarDash;
         InventarioAlquimista.OnInventarioAlterado -= AtualizarHUD;
         InventarioAlquimista.OnFerramentaAlterada -= AtualizarHUD;
         HotbarAlquimista.OnSlotAlterado -= AoAlterarSlotHotbar;
@@ -110,11 +133,55 @@ public class HUDReceita : MonoBehaviour
             AtualizarMissaoCaldeirao();
         }
 
-        PlayerMovement pm = FindAnyObjectByType<PlayerMovement>();
-        if (pm != null && pm.BuffVelocidadeAtivo)
+        if (_playerMovementCache == null)
+        {
+            _playerMovementCache = FindAnyObjectByType<PlayerMovement>();
+        }
+
+        if (_playerMovementCache != null && _playerMovementCache.BuffVelocidadeAtivo)
         {
             AtualizarRotuloHotbar();
         }
+
+        AtualizarIndicadorDash();
+    }
+
+    private void VincularCliquesTaticos()
+    {
+        if (_btnSlotBomba != null)
+        {
+            _btnSlotBomba.onClick.RemoveAllListeners();
+            _btnSlotBomba.onClick.AddListener(() =>
+            {
+                if (PlayerAcoes.Instance != null)
+                {
+                    PlayerAcoes.Instance.TentarArremessarBomba(false);
+                }
+            });
+        }
+
+        if (_btnSlotEscudo != null)
+        {
+            _btnSlotEscudo.onClick.RemoveAllListeners();
+            _btnSlotEscudo.onClick.AddListener(() =>
+            {
+                if (PlayerAcoes.Instance != null)
+                {
+                    PlayerAcoes.Instance.TentarAtivarEscudoElemental();
+                }
+            });
+        }
+    }
+
+    private void AoIniciarDash()
+    {
+        AtualizarIndicadorDash();
+    }
+
+    private void AoAlterarEscudo(int _)
+    {
+        AtualizarPainelTatico();
+        AtualizarRotuloHotbar();
     }
 
     private void VincularCliquesHotbar()
@@ -155,6 +222,8 @@ public class HUDReceita : MonoBehaviour
         AtualizarContadoresRecursos();
         AtualizarMissaoCaldeirao();
         AtualizarHotbar();
+        AtualizarPainelTatico();
+        AtualizarIndicadorDash();
     }
 
     private void AoAlterarVida(int vidaAtual, int vidaMaxima)
@@ -373,13 +442,92 @@ public class HUDReceita : MonoBehaviour
             ? HotbarAlquimista.Instance.ObterNomeSlotAtual()
             : "Mãos";
 
-        PlayerMovement pm = FindAnyObjectByType<PlayerMovement>();
-        if (pm != null && pm.BuffVelocidadeAtivo)
+        if (_playerMovementCache == null) _playerMovementCache = FindAnyObjectByType<PlayerMovement>();
+        if (_playerMovementCache != null && _playerMovementCache.BuffVelocidadeAtivo)
         {
-            nome += $"  |  Velocidade +50% ({Mathf.CeilToInt(pm.TempoRestanteBuffVelocidade)}s)";
+            nome += $"  |  Velocidade +50% ({Mathf.CeilToInt(_playerMovementCache.TempoRestanteBuffVelocidade)}s)";
+        }
+
+        if (PlayerVida.Instance != null && PlayerVida.Instance.EscudoAtivo)
+        {
+            int c = PlayerVida.Instance.CargasEscudo;
+            nome += c == 1 ? "  |  Escudo (1 hit)" : $"  |  Escudo ({c} hits)";
         }
 
         _txtItemSelecionado.text = nome;
+    }
+
+    private void AtualizarPainelTatico()
+    {
+        InventarioAlquimista inv = InventarioAlquimista.Instance;
+        int bombas = inv != null ? inv.BombasAlquimicas : 0;
+        int escudos = inv != null ? inv.EscudosElementais : 0;
+        int cargasAtivas = PlayerVida.Instance != null ? PlayerVida.Instance.CargasEscudo : 0;
+
+        if (_iconeSlotBomba != null)
+        {
+            _iconeSlotBomba.color = bombas > 0 ? Color.white : new Color(1f, 1f, 1f, 0.35f);
+        }
+        if (_txtQtdBomba != null)
+        {
+            _txtQtdBomba.text = bombas.ToString();
+        }
+
+        if (_iconeSlotEscudo != null)
+        {
+            _iconeSlotEscudo.color = (escudos > 0 || cargasAtivas > 0) ? Color.white : new Color(1f, 1f, 1f, 0.35f);
+        }
+        if (_txtQtdEscudo != null)
+        {
+            _txtQtdEscudo.text = escudos.ToString();
+        }
+        if (_fundoSlotEscudo != null)
+        {
+            _fundoSlotEscudo.sprite = cargasAtivas > 0 && _spriteSlotSelecionado != null
+                ? _spriteSlotSelecionado
+                : _spriteSlotNormal;
+            _fundoSlotEscudo.color = cargasAtivas > 0 ? new Color(0.70f, 0.98f, 1f, 1f) : Color.white;
+        }
+        if (_txtCargasEscudoAtivo != null)
+        {
+            _txtCargasEscudoAtivo.gameObject.SetActive(cargasAtivas > 0);
+            if (cargasAtivas > 0)
+            {
+                _txtCargasEscudoAtivo.text = $"({cargasAtivas})";
+            }
+        }
+    }
+
+    private void AtualizarIndicadorDash()
+    {
+        if (_rtBarraDash == null && _txtStatusDash == null) return;
+
+        if (_playerMovementCache == null) _playerMovementCache = FindAnyObjectByType<PlayerMovement>();
+        float progresso = _playerMovementCache != null ? _playerMovementCache.ProgressoCooldownDash01 : 1f;
+        bool pronto = _playerMovementCache == null || _playerMovementCache.DashPronto;
+        float restante = _playerMovementCache != null ? _playerMovementCache.TempoRestanteCooldownDash : 0f;
+
+        if (_rtBarraDash != null)
+        {
+            _rtBarraDash.localScale = new Vector3(Mathf.Clamp01(progresso), 1f, 1f);
+        }
+        if (_imgBarraDash != null)
+        {
+            _imgBarraDash.color = pronto
+                ? new Color(0.35f, 0.95f, 1f, 1f)
+                : new Color(0.95f, 0.72f, 0.25f, 0.90f);
+        }
+        if (_imgIconeDash != null)
+        {
+            _imgIconeDash.color = pronto ? Color.white : new Color(0.75f, 0.75f, 0.75f, 0.65f);
+        }
+        if (_txtStatusDash != null)
+        {
+            _txtStatusDash.text = pronto ? "SHIFT" : $"{restante:0.0}s";
+            _txtStatusDash.color = pronto
+                ? new Color(0.55f, 0.98f, 1f, 1f)
+                : new Color(1f, 0.86f, 0.48f, 1f);
+        }
     }
 
     private Sprite ObterIconeIngrediente(TipoIngrediente tipo)

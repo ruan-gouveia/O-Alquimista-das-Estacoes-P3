@@ -16,6 +16,8 @@ public class BancadaCraft : MonoBehaviour, IInteragivel
     [SerializeField] private Text _txtStatusEspada;
     [SerializeField] private Text _txtStatusPocaoVida;
     [SerializeField] private Text _txtStatusPocaoVel;
+    [SerializeField] private Text _txtStatusBomba;
+    [SerializeField] private Text _txtStatusEscudo;
     [SerializeField] private Text _txtRecursosBancada;
 
     private Transform _playerTransform;
@@ -206,6 +208,50 @@ public class BancadaCraft : MonoBehaviour, IInteragivel
         }
     }
 
+    public void CraftarBombaAlquimica()
+    {
+        InventarioAlquimista inv = InventarioAlquimista.Instance;
+        if (inv == null) return;
+
+        if (inv.TemRecursos(0, 2, 2, 0, 1))
+        {
+            inv.ConsumirQuantidade(TipoIngrediente.Cristal, 2);
+            inv.ConsumirQuantidade(TipoIngrediente.Pedra, 2);
+            inv.ConsumirQuantidade(TipoIngrediente.Essencia, 1);
+            inv.AdicionarBombaAlquimica(2);
+            SFXManager.Instance?.TocarCraft();
+            EfeitosVisuais2D.CriarBurstParticulas(transform.position, new Color(1f, 0.52f, 0.16f, 1f), 14, 2.7f);
+            RecursoMineravel.EmitirAviso("2 Bombas Alquímicas criadas! Use [R] ou Clique Direito.");
+            AtualizarUI();
+        }
+        else
+        {
+            RecursoMineravel.EmitirAviso("Faltam recursos: 2 Cristais, 2 Pedras e 1 Essência.");
+        }
+    }
+
+    public void CraftarEscudoElemental()
+    {
+        InventarioAlquimista inv = InventarioAlquimista.Instance;
+        if (inv == null) return;
+
+        if (inv.TemRecursos(2, 0, 2, 0, 1))
+        {
+            inv.ConsumirQuantidade(TipoIngrediente.Cristal, 2);
+            inv.ConsumirQuantidade(TipoIngrediente.Madeira, 2);
+            inv.ConsumirQuantidade(TipoIngrediente.Essencia, 1);
+            inv.AdicionarEscudoElemental(1);
+            SFXManager.Instance?.TocarCraft();
+            EfeitosVisuais2D.CriarBurstParticulas(transform.position, new Color(0.35f, 0.94f, 1f, 1f), 14, 2.7f);
+            RecursoMineravel.EmitirAviso("Escudo Elemental criado! Aperte [C] para absorver 2 hits.");
+            AtualizarUI();
+        }
+        else
+        {
+            RecursoMineravel.EmitirAviso("Faltam recursos: 2 Cristais, 2 Madeiras e 1 Essência.");
+        }
+    }
+
     public void AtualizarUI()
     {
         if (_painelBancada == null || !_painelBancada.activeSelf) return;
@@ -248,6 +294,16 @@ public class BancadaCraft : MonoBehaviour, IInteragivel
         {
             _txtStatusPocaoVel.text = $"Elixir de Velocidade (10s) [Possui: {inv.PocoesVelocidade}] — Custo: 2 Frutas, 1 Cristal";
         }
+
+        if (_txtStatusBomba != null)
+        {
+            _txtStatusBomba.text = $"Bomba Alquímica x2 (Dano 3) [Possui: {inv.BombasAlquimicas}] — 2 Cristais, 2 Pedras, 1 Ess.";
+        }
+
+        if (_txtStatusEscudo != null)
+        {
+            _txtStatusEscudo.text = $"Escudo Elemental (2 hits) [Possui: {inv.EscudosElementais}] — 2 Cristais, 2 Madeiras, 1 Ess.";
+        }
     }
 
     private void ResolverReferenciasUI()
@@ -267,6 +323,8 @@ public class BancadaCraft : MonoBehaviour, IInteragivel
         VincularReceita(painel, "BotaoCraftEspada", out _txtStatusEspada, CraftarEspada);
         VincularReceita(painel, "BotaoCraftPocaoVida", out _txtStatusPocaoVida, CraftarPocaoVida);
         VincularReceita(painel, "BotaoCraftPocaoVel", out _txtStatusPocaoVel, CraftarPocaoVelocidade);
+        VincularReceita(painel, "BotaoCraftBomba", out _txtStatusBomba, CraftarBombaAlquimica);
+        VincularReceita(painel, "BotaoCraftEscudo", out _txtStatusEscudo, CraftarEscudoElemental);
 
         Transform btnFechar = painel.Find("BotaoFecharBancada");
         if (btnFechar != null)
