@@ -438,7 +438,7 @@ public static class GeradorUIEstacoes
                         "• Espaço / Clique Esquerdo : Minerar, Atacar ou Usar item equipado\n" +
                         "• E : Colher Arbustos, abrir Bancada Alquímica ou Reparar Pontes\n" +
                         "• F : Cura rápida (Poção +2 HP ou Fruta +1 HP)   |   Q : Elixir de Velocidade (+50% por 10s)\n" +
-                        "• R / Clique Direito : Bomba Alquímica (dano em área e mineração)   |   C : Escudo Elemental (2 hits)\n" +
+                        "• R : Segurar Bomba Alquímica (Clique para lançar e explodir em área)   |   C : Escudo Elemental (2 hits)\n" +
                         "• ESC : Pausar / Fechar Bancada\n\n" +
                         "OBJETIVO: Colete recursos, forje ferramentas e itens táticos, sele Fendas e conclua o Caldeirão nas 5 ilhas!";
                     EstilizarTextoUI(t, 19, FontStyle.Bold, new Color(0.98f, 0.95f, 0.87f, 1f), true, false);

@@ -143,7 +143,64 @@ public static class EfeitosVisuais2D
         onda.Inicializar(sr, raioFinal, duracao);
     }
 
+    public static void CriarExplosaoArea(Vector3 posicao, float raioFinal = 2.2f)
+    {
+        // Núcleo de fogo brilhante que expande e transiciona amarelo -> laranja -> fumaça
+        GameObject go = new GameObject("ExplosaoArea2D");
+        go.transform.position = new Vector3(posicao.x, posicao.y, 0f);
+
+        SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = ObterSpriteBolaFogo();
+        sr.color = new Color(1f, 0.96f, 0.72f, 0.95f);
+        sr.sortingOrder = 6960;
+
+        ExplosaoAreaComportamento exp = go.AddComponent<ExplosaoAreaComportamento>();
+        exp.Inicializar(sr, raioFinal, 0.32f);
+
+        // Onda de choque externa delimitando o raio de dano em área
+        CriarOndaExplosao(posicao, raioFinal, new Color(1f, 0.56f, 0.14f, 0.92f), 0.28f);
+        CriarOndaExplosao(posicao, raioFinal * 0.78f, new Color(0.45f, 0.96f, 1f, 0.75f), 0.22f);
+    }
+
     private static Sprite _spriteAnel;
+    private static Sprite _spriteBolaFogo;
+
+    private static Sprite ObterSpriteBolaFogo()
+    {
+        if (_spriteBolaFogo != null) return _spriteBolaFogo;
+
+        const int tam = 32;
+        Texture2D tex = new Texture2D(tam, tam, TextureFormat.RGBA32, false);
+        tex.filterMode = FilterMode.Point;
+        Color32[] pixels = new Color32[tam * tam];
+        for (int y = 0; y < tam; y++)
+        {
+            for (int x = 0; x < tam; x++)
+            {
+                float dx = (x - 15.5f) / 14.5f;
+                float dy = (y - 15.5f) / 14.5f;
+                float ang = Mathf.Atan2(dy, dx);
+                float borda = 0.88f + 0.12f * Mathf.Sin(ang * 7f);
+                float r = Mathf.Sqrt(dx * dx + dy * dy);
+                if (r <= borda * 0.48f)
+                {
+                    pixels[y * tam + x] = new Color32(255, 252, 224, 245);
+                }
+                else if (r <= borda * 0.78f)
+                {
+                    pixels[y * tam + x] = new Color32(255, 168, 48, 220);
+                }
+                else if (r <= borda)
+                {
+                    pixels[y * tam + x] = new Color32(236, 72, 28, 175);
+                }
+            }
+        }
+        tex.SetPixels32(pixels);
+        tex.Apply();
+        _spriteBolaFogo = Sprite.Create(tex, new Rect(0, 0, tam, tam), new Vector2(0.5f, 0.5f), 16f);
+        return _spriteBolaFogo;
+    }
 
     private static Sprite ObterSpriteAnel()
     {
@@ -321,6 +378,52 @@ public class OndaExplosaoComportamento : MonoBehaviour
         {
             _sr.color = new Color(_corInicial.r, _corInicial.g, _corInicial.b, _corInicial.a * (1f - p));
         }
+        if (_tempo >= _duracao)
+        {
+            Destroy(gameObject);
+        }
+    }
+}
+
+public class ExplosaoAreaComportamento : MonoBehaviour
+{
+    private SpriteRenderer _sr;
+    private float _raioFinal = 2.2f;
+    private float _duracao = 0.32f;
+    private float _tempo;
+
+    public void Inicializar(SpriteRenderer sr, float raioFinal, float duracao)
+    {
+        _sr = sr;
+        _raioFinal = Mathf.Max(0.6f, raioFinal);
+        _duracao = Mathf.Max(0.12f, duracao);
+        transform.localScale = Vector3.one * 0.35f;
+    }
+
+    private void Update()
+    {
+        _tempo += Time.deltaTime;
+        float p = Mathf.Clamp01(_tempo / _duracao);
+        float ease = 1f - Mathf.Pow(1f - p, 2.4f);
+        float escala = Mathf.Lerp(0.35f, _raioFinal * 0.96f, ease);
+        transform.localScale = new Vector3(escala, escala, 1f);
+        transform.Rotate(0f, 0f, 110f * Time.deltaTime);
+
+        if (_sr != null)
+        {
+            Color cor;
+            if (p < 0.35f)
+            {
+                cor = Color.Lerp(new Color(1f, 0.98f, 0.80f, 0.96f), new Color(1f, 0.56f, 0.14f, 0.90f), p / 0.35f);
+            }
+            else
+            {
+                float t2 = (p - 0.35f) / 0.65f;
+                cor = Color.Lerp(new Color(1f, 0.56f, 0.14f, 0.90f), new Color(0.55f, 0.18f, 0.12f, 0f), t2);
+            }
+            _sr.color = cor;
+        }
+
         if (_tempo >= _duracao)
         {
             Destroy(gameObject);

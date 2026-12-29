@@ -241,7 +241,7 @@ public static class ConfiguradorAlquimiaTatica
             {
                 txtCtrl.text =
                     "WASD Mover • Shift Dash • 1-5 Itens • Esq Usar\n" +
-                    "E Interagir • F Curar • Q Vel • R/Dir Bomba • C Escudo";
+                    "E Interagir • F Curar • Q Vel • R Bomba (+Clique) • C Escudo";
                 txtCtrl.fontSize = 12;
                 txtCtrl.resizeTextForBestFit = true;
                 txtCtrl.resizeTextMinSize = 10;
