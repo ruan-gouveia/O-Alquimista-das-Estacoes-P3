@@ -14,9 +14,10 @@ Este arquivo define as regras arquiteturais e de fluxo de trabalho que qualquer 
 
 ## 2. Regras de Manipulação da Unity (MCP)
 - **Uso Exclusivo do MCP para Cenas e Prefabs:** Qualquer alteração na cena ou em prefabs deve ser feita **apenas pelas ferramentas MCP do Unity** (`scene`, `gameobject`, `component`, `prefab`, etc.). **Nunca** edite arquivos `.unity` ou `.prefab` diretamente como texto/YAML.
-- **Sincronização com a Equipe:** Sempre leia o estado atual da cena via MCP **antes** de realizar qualquer alteração, pois a equipe também edita o projeto manualmente no Unity Editor.
+- **Sincronização com o Editor:** Sempre leia o estado atual da cena via MCP **antes** de realizar qualquer alteração, pois o projeto também pode ser editado manualmente no Unity Editor.
 
 ## 3. Fluxo de Trabalho de Sessão, Git e GitHub
+- **Repositório Oficial (Trilha 3 — Projeto Individual):** `ruan-gouveia/O-Alquimista-das-Estacoes-P3` (fork do projeto da Trilha 2).
 - **Início de Sessão:** Sempre ler `docs/ESTADO.md` antes de iniciar qualquer tarefa para entender o contexto atual.
 - **Branches e Issues (Nunca na `main`):**
   - **Nunca** desenvolva novas etapas diretamente na branch `main`.
