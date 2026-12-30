@@ -552,6 +552,63 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1001 &230842570
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 217085846907010013, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 217085846907010013, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 217085846907010013, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 217085846907010013, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 217085846907010013, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 217085846907010013, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 217085846907010013, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 217085846907010013, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 217085846907010013, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 217085846907010013, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6906408348681107248, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_Name
+      value: NPC_Mentor
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9148ec90452080742b6210badd964437, type: 3}
 --- !u!1 &259890045
 GameObject:
   m_ObjectHideFlags: 0
@@ -50164,6 +50221,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TemaEstacao
   _nomeEstacao: "Ilha 1/5 \u2022 Primavera"
+  _indiceIlha: 1
+  _metaTempoSegundos: 180
   _usaIngredienteSazonal: 0
   _nomeIngredienteSazonal: Raiz Ancestral
   _iconeIngredienteSazonal: {fileID: 21300000, guid: c06529667222d4a4ca7a38be55ef77ad, type: 3}
@@ -50187,3 +50246,4 @@ SceneRoots:
   - {fileID: 892787842}
   - {fileID: 341334104}
   - {fileID: 1890545114}
+  - {fileID: 230842570}

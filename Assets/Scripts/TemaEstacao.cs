@@ -6,6 +6,8 @@ public class TemaEstacao : MonoBehaviour
 
     [Header("Identidade da Ilha")]
     [SerializeField] private string _nomeEstacao = "Ilha 1/5 • Primavera";
+    [SerializeField] private int _indiceIlha = 1;
+    [SerializeField] private float _metaTempoSegundos = 180f;
 
     [Header("Ingrediente Sazonal (Slot 6 / Tipo Raiz)")]
     [SerializeField] private bool _usaIngredienteSazonal = false;
@@ -14,6 +16,8 @@ public class TemaEstacao : MonoBehaviour
     [SerializeField] private Color _corIngredienteSazonal = new Color(0.95f, 0.78f, 0.35f, 1f);
 
     public string NomeEstacao => _nomeEstacao;
+    public int IndiceIlha => Mathf.Clamp(_indiceIlha, 1, 5);
+    public float MetaTempoSegundos => _metaTempoSegundos > 10f ? _metaTempoSegundos : (180f + (IndiceIlha - 1) * 30f);
     public bool UsaIngredienteSazonal => _usaIngredienteSazonal;
     public string NomeIngredienteSazonal => string.IsNullOrEmpty(_nomeIngredienteSazonal) ? "Raiz" : _nomeIngredienteSazonal;
     public Sprite IconeIngredienteSazonal => _iconeIngredienteSazonal;

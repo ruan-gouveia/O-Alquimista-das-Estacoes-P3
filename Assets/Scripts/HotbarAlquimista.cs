@@ -69,7 +69,7 @@ public class HotbarAlquimista : MonoBehaviour
         }
 
         Mouse mouse = Mouse.current;
-        if (mouse != null && !BancadaCraft.PainelAberto)
+        if (mouse != null && !BancadaCraft.PainelAberto && !NPCMentorAlquimico.PainelAberto)
         {
             float scrollY = mouse.scroll.ReadValue().y;
             if (scrollY > 0.1f)

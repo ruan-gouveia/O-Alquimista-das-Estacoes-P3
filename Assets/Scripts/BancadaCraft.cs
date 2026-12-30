@@ -72,6 +72,11 @@ public class BancadaCraft : MonoBehaviour, IInteragivel
             return;
         }
 
+        if (NPCMentorAlquimico.PainelAberto)
+        {
+            NPCMentorAlquimico.FecharPainelAtivo();
+        }
+
         if (_painelBancada.activeSelf)
         {
             FecharPainel();

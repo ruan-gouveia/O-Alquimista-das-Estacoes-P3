@@ -36,9 +36,30 @@ public static partial class GeradorSpritesPixelArt
         GerarSpritesSazonaisEInimigos(sobrescrever);
         GerarPersonagensEInimigosAnimados(sobrescrever);
         GerarItensTaticos(sobrescrever);
+        GerarSpritesMentorEProgresso(sobrescrever);
 
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
         ConfigurarImportacaoTodos();
+    }
+
+    [MenuItem("Alquimista/Gerar Sprites Mentor e Progresso")]
+    public static void GerarSpritesMentorEProgressoMenu()
+    {
+        if (!Directory.Exists(PastaPixelArt)) Directory.CreateDirectory(PastaPixelArt);
+        if (!Directory.Exists(PastaUI)) Directory.CreateDirectory(PastaUI);
+
+        GerarSpritesMentorEProgresso(true);
+        AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+
+        for (int i = 0; i < 4; i++)
+        {
+            ConfigurarImporter($"{PastaPixelArt}/NPC_Mentor_Idle_{i}.png", 24f, Vector4.zero);
+        }
+        ConfigurarImporter($"{PastaUI}/UI_EstrelaCheia.png", 16f, Vector4.zero);
+        ConfigurarImporter($"{PastaUI}/UI_EstrelaVazia.png", 16f, Vector4.zero);
+        ConfigurarImporter($"{PastaUI}/UI_EssenciaPura.png", 16f, Vector4.zero);
+        ConfigurarImporter($"{PastaUI}/UI_Cadeado.png", 16f, Vector4.zero);
+        Debug.Log("[GeradorSpritesPixelArt] Sprites do Mentor Alquímico (4 frames) e ícones de progressão gerados com sucesso!");
     }
 
     [MenuItem("Alquimista/Gerar Sprites Taticos")]
@@ -80,6 +101,7 @@ public static partial class GeradorSpritesPixelArt
                 nome.StartsWith("Espectro_") ||
                 nome.StartsWith("GolemMagma_") ||
                 nome.StartsWith("Aura_") ||
+                nome.StartsWith("NPC_Mentor_") ||
                 nome == "Slime_0" || nome == "Slime_1" || nome == "Slime_2")
             {
                 ppu = 24f;
@@ -1566,5 +1588,253 @@ public static partial class GeradorSpritesPixelArt
             "................"
         };
         SalvarTexturaDeMapa(PastaUI, "UI_IconeDash.png", mapaDash, palDash, sobrescrever);
+    }
+
+    // =========================================================================
+    // 7. NPC MENTOR ALQUÍMICO (4 frames 32x32, PPU=24) + ÍCONES DE PROGRESSÃO
+    // =========================================================================
+    private static void GerarSpritesMentorEProgresso(bool sobrescrever)
+    {
+        for (int frame = 0; frame < 4; frame++)
+        {
+            GerarFrameMentor32($"NPC_Mentor_Idle_{frame}.png", frame, sobrescrever);
+        }
+
+        // --- UI_EstrelaCheia.png e UI_EstrelaVazia.png (16x16) ---
+        var palEstrelaCheia = new Dictionary<char, Color32>
+        {
+            ['.'] = new Color32(0, 0, 0, 0),
+            ['k'] = new Color32(42, 26, 12, 255),
+            ['y'] = new Color32(252, 206, 54, 255),
+            ['l'] = new Color32(255, 240, 134, 255),
+            ['w'] = new Color32(255, 252, 224, 255),
+            ['d'] = new Color32(204, 142, 26, 255),
+        };
+        var palEstrelaVazia = new Dictionary<char, Color32>
+        {
+            ['.'] = new Color32(0, 0, 0, 0),
+            ['k'] = new Color32(26, 20, 24, 230),
+            ['y'] = new Color32(72, 60, 68, 200),
+            ['l'] = new Color32(88, 76, 84, 200),
+            ['w'] = new Color32(96, 84, 92, 200),
+            ['d'] = new Color32(52, 42, 50, 200),
+        };
+        string[] mapaEstrela = new string[]
+        {
+            "................",
+            ".......kk.......",
+            "......kllk......",
+            "......kwwk......",
+            ".....kllyyk.....",
+            ".kkkkllyyyykkkk.",
+            "kllwwyyyyyyyyddk",
+            ".kllyyyyyyyyddk.",
+            "..klyyyyyyyddk..",
+            "...kyyyyyyddk...",
+            "...kyyyyyyddk...",
+            "..kyyykddkyddk..",
+            "..kyyk.kk.kddk..",
+            ".kddk......kddk.",
+            "..kk........kk..",
+            "................"
+        };
+        SalvarTexturaDeMapa(PastaUI, "UI_EstrelaCheia.png", mapaEstrela, palEstrelaCheia, sobrescrever);
+        SalvarTexturaDeMapa(PastaUI, "UI_EstrelaVazia.png", mapaEstrela, palEstrelaVazia, sobrescrever);
+
+        // --- UI_EssenciaPura.png (16x16): cristal/orbe dourado-ciano radiante ---
+        var palEssencia = new Dictionary<char, Color32>
+        {
+            ['.'] = new Color32(0, 0, 0, 0),
+            ['k'] = new Color32(22, 24, 44, 255),
+            ['g'] = new Color32(246, 198, 66, 255),
+            ['h'] = new Color32(255, 240, 148, 255),
+            ['c'] = new Color32(62, 224, 252, 255),
+            ['b'] = new Color32(34, 142, 208, 255),
+            ['w'] = new Color32(244, 255, 255, 255),
+        };
+        string[] mapaEssencia = new string[]
+        {
+            ".......h........",
+            "......hkh.......",
+            ".....kgggk......",
+            "....kgcccgk.....",
+            "...kgcwwwcgk....",
+            "..kgcwccwccgk...",
+            "..kccwccwccbk...",
+            ".hgcwccccwcbgh..",
+            "..kccwccwcbbk...",
+            "..kgccwwccbgk...",
+            "...kgccccbgk....",
+            "....kgbbbgk.....",
+            ".....kgggk......",
+            "......hkh.......",
+            ".......h........",
+            "................"
+        };
+        SalvarTexturaDeMapa(PastaUI, "UI_EssenciaPura.png", mapaEssencia, palEssencia, sobrescrever);
+
+        // --- UI_Cadeado.png (16x16): cadeado dourado/aço para ilhas bloqueadas ---
+        var palCad = new Dictionary<char, Color32>
+        {
+            ['.'] = new Color32(0, 0, 0, 0),
+            ['k'] = new Color32(26, 22, 28, 255),
+            ['s'] = new Color32(176, 186, 202, 255),
+            ['g'] = new Color32(224, 178, 78, 255),
+            ['d'] = new Color32(154, 114, 42, 255),
+        };
+        string[] mapaCadeado = new string[]
+        {
+            "................",
+            ".....kkkkkk.....",
+            "....kksssskk....",
+            "...ksskkkkssk...",
+            "...ksk....ksk...",
+            "...ksk....ksk...",
+            "..kkkkkkkkkkkk..",
+            "..kggggggggggk..",
+            "..kggggkkggggk..",
+            "..kggggkkggggk..",
+            "..kgggdkkdgggk..",
+            "..kggdddddddgk..",
+            "..kddddddddddk..",
+            "...kkkkkkkkkk...",
+            "................",
+            "................"
+        };
+        SalvarTexturaDeMapa(PastaUI, "UI_Cadeado.png", mapaCadeado, palCad, sobrescrever);
+    }
+
+    private static void GerarFrameMentor32(string nomeArquivo, int frame, bool sobrescrever)
+    {
+        Texture2D tex = CriarTexturaLimpa(32, 32);
+
+        Color32 contorno = new Color32(22, 20, 38, 255);
+        Color32 azulBase = new Color32(34, 58, 128, 255);
+        Color32 azulLuz = new Color32(62, 96, 178, 255);
+        Color32 azulSombra = new Color32(22, 36, 86, 255);
+        Color32 ouro = new Color32(246, 202, 72, 255);
+        Color32 ouroLuz = new Color32(255, 238, 152, 255);
+        Color32 ouroSombra = new Color32(186, 134, 32, 255);
+        Color32 barba = new Color32(236, 240, 248, 255);
+        Color32 barbaSombra = new Color32(184, 194, 214, 255);
+        Color32 pele = new Color32(242, 204, 170, 255);
+        Color32 olho = new Color32(24, 22, 36, 255);
+        Color32 brilho = new Color32(255, 255, 255, 255);
+        Color32 bota = new Color32(66, 44, 34, 255);
+        Color32 cajado = new Color32(124, 78, 42, 255);
+        Color32 cajadoLuz = new Color32(166, 112, 64, 255);
+
+        int bobY = (frame == 1 || frame == 2) ? 1 : 0;
+        int orbShift = (frame == 1 || frame == 2) ? 1 : 0;
+        bool pulsoForte = (frame == 1 || frame == 2);
+        bool pulsoPico = (frame == 2);
+
+        Color32 cristalBase = pulsoPico
+            ? new Color32(146, 250, 255, 255)
+            : (pulsoForte ? new Color32(84, 232, 255, 255) : new Color32(46, 188, 236, 255));
+        Color32 cristalNucleo = pulsoForte
+            ? new Color32(255, 252, 214, 255)
+            : new Color32(214, 248, 255, 255);
+        Color32 halo = pulsoPico
+            ? new Color32(255, 234, 134, 210)
+            : (pulsoForte ? new Color32(118, 240, 255, 165) : new Color32(72, 206, 246, 100));
+
+        // Botas (y = 2..4)
+        FillRect(tex, 9, 2, 4, 2, bota);
+        FillRect(tex, 15, 2, 4, 2, bota);
+
+        // Manto longo azul-noite com detalhes dourados (x centralizado em 14 para abrir espaço ao cajado na direita)
+        for (int y = 4; y <= 14; y++)
+        {
+            int meiaLarg = y <= 7 ? 7 : (y <= 11 ? 6 : 5);
+            for (int x = 14 - meiaLarg; x < 14 + meiaLarg; x++)
+            {
+                Color32 c = azulBase;
+                if (x <= 14 - meiaLarg + 1) c = azulLuz;
+                else if (x >= 14 + meiaLarg - 2) c = azulSombra;
+                SetPx(tex, x, y + bobY, c);
+            }
+        }
+
+        // Barra dourada inferior e faixa vertical do manto
+        FillRect(tex, 8, 4 + bobY, 12, 1, ouro);
+        FillRect(tex, 13, 5 + bobY, 2, 8, ouroSombra);
+        FillRect(tex, 13, 9 + bobY, 2, 2, ouroLuz);
+
+        // Mangas
+        FillRect(tex, 6, 9 + bobY, 2, 4, azulLuz);
+        FillRect(tex, 20, 9 + bobY, 3, 3, azulSombra);
+        SetPx(tex, 22, 10 + bobY, pele);
+
+        // Rosto + olhos sábios (y = 15..19)
+        FillRect(tex, 9, 15 + bobY, 10, 5, pele);
+        FillRect(tex, 11, 17 + bobY, 2, 2, olho);
+        SetPx(tex, 11, 18 + bobY, brilho);
+        FillRect(tex, 16, 17 + bobY, 2, 2, olho);
+        SetPx(tex, 16, 18 + bobY, brilho);
+
+        // Barba branca longa e cheia sobre o peito (y = 9..16)
+        FillRect(tex, 9, 14 + bobY, 10, 3, barba);
+        FillRect(tex, 10, 12 + bobY, 8, 2, barba);
+        FillRect(tex, 11, 10 + bobY, 6, 2, barba);
+        FillRect(tex, 12, 9 + bobY, 4, 1, barbaSombra);
+        SetPx(tex, 10, 13 + bobY, barbaSombra);
+        SetPx(tex, 17, 13 + bobY, barbaSombra);
+
+        // Aba e cone do chapéu azul-noite com faixa dourada (y = 20..30)
+        FillRect(tex, 5, 20 + bobY, 18, 2, azulSombra);
+        FillRect(tex, 6, 21 + bobY, 16, 1, azulBase);
+        FillRect(tex, 8, 22 + bobY, 12, 2, ouro);
+        FillRect(tex, 9, 23 + bobY, 4, 1, ouroLuz);
+        int[] esqCone = { 8, 9, 9, 10, 11, 12, 13 };
+        int[] dirCone = { 19, 18, 17, 17, 16, 15, 15 };
+        for (int i = 0; i < esqCone.Length; i++)
+        {
+            int y = 24 + i + bobY;
+            for (int x = esqCone[i]; x <= dirCone[i]; x++)
+            {
+                Color32 c = azulBase;
+                if (x == esqCone[i]) c = azulLuz;
+                else if (x == dirCone[i]) c = azulSombra;
+                SetPx(tex, x, y, c);
+            }
+        }
+        // Estrelinha dourada no chapéu
+        SetPx(tex, 13, 25 + bobY, ouroLuz);
+        SetPx(tex, 14, 26 + bobY, ouro);
+
+        // Cajado de madeira na mão direita (x = 24..25, y = 2..19)
+        for (int y = 2; y <= 19; y++)
+        {
+            SetPx(tex, 24, y, cajadoLuz);
+            SetPx(tex, 25, y, cajado);
+        }
+        // Suporte dourado no topo do cajado
+        FillRect(tex, 23, 19, 4, 2, ouro);
+        SetPx(tex, 23, 21, ouroLuz);
+        SetPx(tex, 26, 21, ouroLuz);
+
+        // Cristal pulsante flutuando no topo do cajado (y = 21..27 + orbShift)
+        int cy = 23 + orbShift;
+        FillRect(tex, 24, cy - 1, 2, 4, cristalBase);
+        FillRect(tex, 23, cy, 4, 2, cristalBase);
+        FillRect(tex, 24, cy, 2, 2, cristalNucleo);
+
+        AplicarContorno(tex, contorno);
+
+        // Brilho externo suave pós-contorno (pulsa nos frames 1 e 2)
+        SetPx(tex, 24, cy + 4, halo);
+        SetPx(tex, 25, cy + 4, halo);
+        SetPx(tex, 21, cy + 1, halo);
+        SetPx(tex, 28, cy + 1, halo);
+        if (pulsoForte)
+        {
+            SetPx(tex, 22, cy + 3, halo);
+            SetPx(tex, 27, cy + 3, halo);
+            SetPx(tex, 22, cy - 1, halo);
+            SetPx(tex, 27, cy - 1, halo);
+        }
+
+        SalvarTextura($"{PastaPixelArt}/{nomeArquivo}", tex, sobrescrever);
     }
 }

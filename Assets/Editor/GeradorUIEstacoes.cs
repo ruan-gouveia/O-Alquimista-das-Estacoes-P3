@@ -436,11 +436,10 @@ public static class GeradorUIEstacoes
                         "• WASD / Setas : Mover o Alquimista   |   Shift Esquerdo : Dash Alquímico (esquiva invulnerável)\n" +
                         "• 1 a 5 / Scroll / Clique na Hotbar : Trocar item (Picareta, Espada, Fruta, Poção de Vida, Elixir)\n" +
                         "• Espaço / Clique Esquerdo : Minerar, Atacar ou Usar item equipado\n" +
-                        "• E : Colher Arbustos, abrir Bancada Alquímica ou Reparar Pontes\n" +
-                        "• F : Cura rápida (Poção +2 HP ou Fruta +1 HP)   |   Q : Elixir de Velocidade (+50% por 10s)\n" +
-                        "• R : Segurar Bomba Alquímica (Clique para lançar e explodir em área)   |   C : Escudo Elemental (2 hits)\n" +
-                        "• ESC : Pausar / Fechar Bancada\n\n" +
-                        "OBJETIVO: Colete recursos, forje ferramentas e itens táticos, sele Fendas e conclua o Caldeirão nas 5 ilhas!";
+                        "• E : Colher Arbustos, abrir Bancada, falar com o Mentor Alquímico (upgrades) ou Reparar Pontes\n" +
+                        "• F : Cura rápida (+2/+1 HP)   |   Q : Elixir de Velocidade   |   R (+Clique) : Bomba   |   C : Escudo\n" +
+                        "• ESC : Pausar / Fechar Painéis   |   Progresso salvo automaticamente em 3 slots com seleção de ilhas\n\n" +
+                        "OBJETIVO: Colete recursos, sele Fendas (+1 Essência Pura), evolua no Mentor e purifique as 5 ilhas!";
                     EstilizarTextoUI(t, 19, FontStyle.Bold, new Color(0.98f, 0.95f, 0.87f, 1f), true, false);
                     t.lineSpacing = 1.15f;
                     t.resizeTextForBestFit = true;
