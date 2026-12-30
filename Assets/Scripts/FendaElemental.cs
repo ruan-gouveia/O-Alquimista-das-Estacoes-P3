@@ -164,7 +164,9 @@ public class FendaElemental : MonoBehaviour
                     Instantiate(_prefabDropEssencia, _posicaoBase + new Vector3(off.x, off.y, 0f), Quaternion.identity);
                 }
             }
-            RecursoMineravel.EmitirAviso("Fenda Elemental selada!");
+            SaveManager.GarantirInstancia().AdicionarEssenciasPuras(1);
+            EfeitosVisuais2D.CriarTextoFlutuante(_posicaoBase + Vector3.up * 0.5f, "+1 Essência Pura!", new Color(1f, 0.90f, 0.36f, 1f));
+            RecursoMineravel.EmitirAviso("Fenda Elemental selada! (+1 Essência Pura)");
             Destroy(gameObject);
             return;
         }

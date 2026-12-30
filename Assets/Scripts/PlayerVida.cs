@@ -18,6 +18,7 @@ public class PlayerVida : MonoBehaviour
     [SerializeField] private Transform _auraEscudo;
     [SerializeField] private Sprite _spriteAuraEscudo;
 
+    private int _vidaMaximaBase;
     private int _vidaAtual;
     private int _cargasEscudo;
     private bool _invencivel;
@@ -41,7 +42,8 @@ public class PlayerVida : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        _vidaMaxima = Mathf.Max(1, _vidaMaxima);
+        _vidaMaximaBase = Mathf.Max(1, _vidaMaxima);
+        _vidaMaxima = _vidaMaximaBase + SaveManager.BonusVidaMaxima;
         _vidaAtual = _vidaMaxima;
         _spriteRenderer = GetComponent<SpriteRenderer>();
         _playerMovement = GetComponent<PlayerMovement>();
@@ -55,10 +57,40 @@ public class PlayerVida : MonoBehaviour
         AtualizarVisualEscudo();
     }
 
+    private void OnEnable()
+    {
+        SaveManager.OnUpgradeComprado += AoComprarUpgrade;
+    }
+
+    private void OnDisable()
+    {
+        SaveManager.OnUpgradeComprado -= AoComprarUpgrade;
+    }
+
     private void Start()
     {
+        int novaMax = _vidaMaximaBase + SaveManager.BonusVidaMaxima;
+        if (novaMax != _vidaMaxima)
+        {
+            _vidaMaxima = novaMax;
+            _vidaAtual = _vidaMaxima;
+        }
         OnVidaAlterada?.Invoke(_vidaAtual, _vidaMaxima);
         OnEscudoAlterado?.Invoke(_cargasEscudo);
+    }
+
+    private void AoComprarUpgrade(TipoUpgrade tipo, int _)
+    {
+        if (tipo != TipoUpgrade.Vigor || EstaMorto) return;
+
+        int antigaMax = _vidaMaxima;
+        _vidaMaxima = _vidaMaximaBase + SaveManager.BonusVidaMaxima;
+        int ganho = Mathf.Max(0, _vidaMaxima - antigaMax);
+        if (ganho > 0)
+        {
+            _vidaAtual = Mathf.Min(_vidaMaxima, _vidaAtual + ganho);
+            OnVidaAlterada?.Invoke(_vidaAtual, _vidaMaxima);
+        }
     }
 
     private void Update()

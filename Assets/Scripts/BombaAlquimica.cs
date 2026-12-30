@@ -107,6 +107,8 @@ public class BombaAlquimica : MonoBehaviour
         _explodiu = true;
 
         Vector2 centro = transform.position;
+        int danoCombate = _danoExplosao + SaveManager.BonusPoderElemental;
+        int danoMineracao = _danoExplosao + SaveManager.BonusDanoColeta;
         Collider2D[] atingidos = Physics2D.OverlapCircleAll(centro, _raioExplosao);
         HashSet<GameObject> processados = new HashSet<GameObject>();
 
@@ -122,21 +124,21 @@ public class BombaAlquimica : MonoBehaviour
             {
                 Vector2 dirEmpurrao = (Vector2)inimigo.transform.position - centro;
                 if (dirEmpurrao.sqrMagnitude < 0.001f) dirEmpurrao = _direcao;
-                inimigo.ReceberDano(_danoExplosao, dirEmpurrao.normalized, _multiplicadorKnockback);
+                inimigo.ReceberDano(danoCombate, dirEmpurrao.normalized, _multiplicadorKnockback);
                 continue;
             }
 
             FendaElemental fenda = col.GetComponent<FendaElemental>();
             if (fenda != null)
             {
-                fenda.ReceberGolpe(_danoExplosao, true, true);
+                fenda.ReceberGolpe(danoCombate, true, true);
                 continue;
             }
 
             RecursoMineravel recurso = col.GetComponent<RecursoMineravel>();
             if (recurso != null)
             {
-                recurso.ReceberGolpe(_danoExplosao, true, true);
+                recurso.ReceberGolpe(danoMineracao, true, true);
             }
         }
 

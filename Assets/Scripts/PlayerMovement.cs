@@ -51,14 +51,14 @@ public class PlayerMovement : MonoBehaviour
 
     public bool EstaEmDash => Time.time < _tempoFimDash;
     public bool DashPronto => !EstaEmDash && Time.time >= _proximoDashPermitido;
-    public float CooldownDash => _cooldownDash;
+    public float CooldownDash => Mathf.Max(0.4f, _cooldownDash - SaveManager.ReducaoCooldownDash);
     public float TempoRestanteCooldownDash => Mathf.Max(0f, _proximoDashPermitido - Time.time);
     public float ProgressoCooldownDash01
     {
         get
         {
             if (DashPronto) return 1f;
-            float duracaoTotal = Mathf.Max(0.05f, _cooldownDash);
+            float duracaoTotal = Mathf.Max(0.05f, CooldownDash);
             float decorrido = Time.time - _tempoInicioDash;
             return Mathf.Clamp01(decorrido / duracaoTotal);
         }
@@ -134,7 +134,7 @@ public class PlayerMovement : MonoBehaviour
 
     public bool TentarIniciarDash()
     {
-        if (Time.timeScale <= 0f || BancadaCraft.PainelAberto) return false;
+        if (Time.timeScale <= 0f || BancadaCraft.PainelAberto || NPCMentorAlquimico.PainelAberto) return false;
         if (PlayerVida.Instance != null && PlayerVida.Instance.EstaMorto) return false;
         if (!DashPronto) return false;
 
@@ -146,7 +146,7 @@ public class PlayerMovement : MonoBehaviour
         UltimaDirecao = dir;
         _tempoInicioDash = Time.time;
         _tempoFimDash = Time.time + Mathf.Max(0.08f, _duracaoDash);
-        _proximoDashPermitido = _tempoInicioDash + Mathf.Max(0.25f, _cooldownDash);
+        _proximoDashPermitido = _tempoInicioDash + Mathf.Max(0.25f, CooldownDash);
         _proximoRastroDash = 0f;
         _proximoFantasmaDash = 0f;
 

@@ -23779,6 +23779,63 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6657928814150752875, guid: e7162475f8b7fc64286ed731ffa220f4, type: 3}
   m_PrefabInstance: {fileID: 1345931086}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1354007444
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 217085846907010013, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 217085846907010013, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 217085846907010013, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 217085846907010013, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 217085846907010013, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 217085846907010013, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 217085846907010013, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 217085846907010013, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 217085846907010013, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 217085846907010013, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6906408348681107248, guid: 9148ec90452080742b6210badd964437, type: 3}
+      propertyPath: m_Name
+      value: NPC_Mentor
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9148ec90452080742b6210badd964437, type: 3}
 --- !u!1001 &1354381618
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -86610,6 +86667,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TemaEstacao
   _nomeEstacao: "Ilha 3/5 \u2022 Ru\xEDnas do Crep\xFAsculo"
+  _indiceIlha: 3
+  _metaTempoSegundos: 240
   _usaIngredienteSazonal: 1
   _nomeIngredienteSazonal: Raiz Ancestral
   _iconeIngredienteSazonal: {fileID: 21300000, guid: c06529667222d4a4ca7a38be55ef77ad, type: 3}
@@ -86634,3 +86693,4 @@ SceneRoots:
   - {fileID: 419768266}
   - {fileID: 184920865}
   - {fileID: 768786201}
+  - {fileID: 1354007444}

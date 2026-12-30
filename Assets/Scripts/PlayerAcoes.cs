@@ -135,7 +135,7 @@ public class PlayerAcoes : MonoBehaviour
             EfeitosVisuais2D.CriarBurstParticulas(_visualFerramenta.position + Vector3.up * 0.16f, new Color(1f, 0.76f, 0.24f, 0.9f), 2, 1.0f);
         }
 
-        if (BancadaCraft.PainelAberto) return;
+        if (BancadaCraft.PainelAberto || NPCMentorAlquimico.PainelAberto) return;
 
         bool cliqueSobreUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
         bool cliqueMouse = !cliqueSobreUI && mouse != null && (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame);
@@ -203,7 +203,10 @@ public class PlayerAcoes : MonoBehaviour
         bool picaretaEquipada = slotEquipado == TipoSlotHotbar.Picareta && possuiPicareta;
         bool espadaEquipada = slotEquipado == TipoSlotHotbar.Espada && possuiEspada;
 
-        int dano = espadaEquipada ? _danoEspada : (picaretaEquipada ? _danoPicareta : _danoMaos);
+        int danoCombate = espadaEquipada
+            ? (_danoEspada + SaveManager.BonusPoderElemental)
+            : (picaretaEquipada ? _danoPicareta : _danoMaos);
+        int danoMineracao = (espadaEquipada ? _danoEspada : (picaretaEquipada ? _danoPicareta : _danoMaos)) + SaveManager.BonusDanoColeta;
         float multKnockback = espadaEquipada ? 1.55f : 1.0f;
 
         Collider2D[] atingidos = Physics2D.OverlapCircleAll(centroGolpe, _raioAtaque);
@@ -212,7 +215,7 @@ public class PlayerAcoes : MonoBehaviour
             RecursoMineravel recurso = atingidos[i].GetComponent<RecursoMineravel>();
             if (recurso != null)
             {
-                recurso.ReceberGolpe(dano, picaretaEquipada, possuiPicareta);
+                recurso.ReceberGolpe(danoMineracao, picaretaEquipada, possuiPicareta);
             }
 
             InimigoElemental inimigo = atingidos[i].GetComponent<InimigoElemental>();
@@ -220,13 +223,13 @@ public class PlayerAcoes : MonoBehaviour
             {
                 Vector2 dirEmpurrao = ((Vector2)inimigo.transform.position - (Vector2)transform.position);
                 if (dirEmpurrao.sqrMagnitude < 0.001f) dirEmpurrao = direcao;
-                inimigo.ReceberDano(dano, dirEmpurrao.normalized, multKnockback);
+                inimigo.ReceberDano(danoCombate, dirEmpurrao.normalized, multKnockback);
             }
 
             FendaElemental fenda = atingidos[i].GetComponent<FendaElemental>();
             if (fenda != null)
             {
-                fenda.ReceberGolpe(dano, espadaEquipada, possuiEspada);
+                fenda.ReceberGolpe(danoCombate, espadaEquipada, possuiEspada);
             }
         }
 
@@ -375,7 +378,7 @@ public class PlayerAcoes : MonoBehaviour
 
     public void TentarArremessarBomba(bool mirarCursor = true)
     {
-        if (Time.timeScale <= 0f || BancadaCraft.PainelAberto) return;
+        if (Time.timeScale <= 0f || BancadaCraft.PainelAberto || NPCMentorAlquimico.PainelAberto) return;
         if (_playerVida != null && _playerVida.EstaMorto) return;
         if (Time.time < _proximaBombaPermitida) return;
 

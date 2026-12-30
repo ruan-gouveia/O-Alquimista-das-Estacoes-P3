@@ -4,10 +4,17 @@ using UnityEngine.UI;
 
 public class HUDReceita : MonoBehaviour
 {
-    [Header("Corações de Vida (5 slots)")]
+    [Header("Corações de Vida (até 7 slots)")]
     [SerializeField] private Image[] _coracoes;
     [SerializeField] private Sprite _spriteCoracaoCheio;
     [SerializeField] private Sprite _spriteCoracaoVazio;
+
+    [Header("Cronômetro, Essências Puras e Estrelas")]
+    [SerializeField] private Text _txtCronometro;
+    [SerializeField] private Text _txtEssenciasPuras;
+    [SerializeField] private Image[] _estrelasVitoria;
+    [SerializeField] private Sprite _spriteEstrelaCheia;
+    [SerializeField] private Sprite _spriteEstrelaVazia;
 
     [Header("Contadores de Recursos (Ícone + Número)")]
     [SerializeField] private Text _txtQtdMadeira;
@@ -91,6 +98,7 @@ public class HUDReceita : MonoBehaviour
         PlayerVida.OnVidaAlterada += AoAlterarVida;
         PlayerVida.OnEscudoAlterado += AoAlterarEscudo;
         PlayerMovement.OnDashIniciado += AoIniciarDash;
+        SaveManager.OnSaveAlterado += AoAlterarSave;
         InventarioAlquimista.OnInventarioAlterado += AtualizarHUD;
         InventarioAlquimista.OnFerramentaAlterada += AtualizarHUD;
         HotbarAlquimista.OnSlotAlterado += AoAlterarSlotHotbar;
@@ -106,6 +114,7 @@ public class HUDReceita : MonoBehaviour
         PlayerVida.OnVidaAlterada -= AoAlterarVida;
         PlayerVida.OnEscudoAlterado -= AoAlterarEscudo;
         PlayerMovement.OnDashIniciado -= AoIniciarDash;
+        SaveManager.OnSaveAlterado -= AoAlterarSave;
         InventarioAlquimista.OnInventarioAlterado -= AtualizarHUD;
         InventarioAlquimista.OnFerramentaAlterada -= AtualizarHUD;
         HotbarAlquimista.OnSlotAlterado -= AoAlterarSlotHotbar;
@@ -146,6 +155,7 @@ public class HUDReceita : MonoBehaviour
         }
 
         AtualizarIndicadorDash();
+        AtualizarCronometroHUD();
     }
 
     private void VincularCliquesTaticos()
@@ -192,6 +202,11 @@ public class HUDReceita : MonoBehaviour
         AtualizarPainelTatico();
     }
 
+    private void AoAlterarSave(DadosSaveSlot _)
+    {
+        AtualizarEssenciasPurasHUD();
+    }
+
     private void VincularCliquesHotbar()
     {
         if (_botoesSlots == null) return;
@@ -232,6 +247,38 @@ public class HUDReceita : MonoBehaviour
         AtualizarHotbar();
         AtualizarPainelTatico();
         AtualizarIndicadorDash();
+        AtualizarEssenciasPurasHUD();
+        AtualizarCronometroHUD();
+    }
+
+    private void AtualizarEssenciasPurasHUD()
+    {
+        if (_txtEssenciasPuras != null)
+        {
+            _txtEssenciasPuras.text = SaveManager.EssenciasPurasAtuais.ToString();
+        }
+    }
+
+    private void AtualizarCronometroHUD()
+    {
+        if (_txtCronometro == null) return;
+        float t = GameManager.Instance != null ? GameManager.Instance.TempoFaseSegundos : 0f;
+        int total = Mathf.FloorToInt(Mathf.Max(0f, t));
+        int min = total / 60;
+        int seg = total % 60;
+        _txtCronometro.text = $"{min:00}:{seg:00}";
+    }
+
+    public void AtualizarEstrelasVitoria(int estrelas)
+    {
+        if (_estrelasVitoria == null) return;
+        for (int i = 0; i < _estrelasVitoria.Length; i++)
+        {
+            if (_estrelasVitoria[i] == null) continue;
+            bool cheia = (i + 1) <= estrelas;
+            _estrelasVitoria[i].sprite = cheia ? _spriteEstrelaCheia : _spriteEstrelaVazia;
+            _estrelasVitoria[i].color = Color.white;
+        }
     }
 
     private void AoAlterarVida(int vidaAtual, int vidaMaxima)
