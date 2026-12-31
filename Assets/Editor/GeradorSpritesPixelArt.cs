@@ -38,9 +38,11 @@ public static partial class GeradorSpritesPixelArt
         GerarItensTaticos(sobrescrever);
         GerarSpritesMentorEProgresso(sobrescrever);
         GerarAtmosferaEFluidos(sobrescrever);
+        GerarTerrenosEFluidos32PPU(sobrescrever);
 
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
         ConfigurarImportacaoTodos();
+        ConfigurarImportacaoTerreno32PPU();
     }
 
     [MenuItem("Alquimista/Gerar Sprites Atmosfera e Fluidos")]
@@ -123,7 +125,19 @@ public static partial class GeradorSpritesPixelArt
             string caminhoAsset = caminhoSistema.Replace("\\", "/");
             string nome = Path.GetFileNameWithoutExtension(caminhoAsset);
             float ppu = 16f;
-            if (nome.StartsWith("Alquimista_") ||
+            if (nome.StartsWith("Tile_") && nome != "Tile_ColisaoSolida" && nome != "Tile_PonteQuebrada")
+            {
+                ppu = 32f;
+            }
+            else if (nome.StartsWith("FX_OndaAgua_") ||
+                     nome.StartsWith("FX_RespingoAgua_") ||
+                     nome == "FX_PeixeSalto" ||
+                     nome.StartsWith("FX_BolhaLava_") ||
+                     nome == "FX_RespingoLava")
+            {
+                ppu = 32f;
+            }
+            else if (nome.StartsWith("Alquimista_") ||
                 nome.StartsWith("Ferramenta_") ||
                 nome.StartsWith("Fenda_Elemental") ||
                 nome.StartsWith("No_") ||

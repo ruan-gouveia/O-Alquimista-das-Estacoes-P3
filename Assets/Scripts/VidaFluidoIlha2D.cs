@@ -133,6 +133,7 @@ public class VidaFluidoIlha2D : MonoBehaviour
 
         Tilemap tmAgua = GameObject.Find("Tilemap_Agua")?.GetComponent<Tilemap>();
         Tilemap tmChao = GameObject.Find("Tilemap_Chao")?.GetComponent<Tilemap>();
+        Tilemap tmBorda = GameObject.Find("Tilemap_Borda")?.GetComponent<Tilemap>();
         if (tmAgua == null || tmChao == null) return;
 
         // Pontes quebradas também contam como área ocupada
@@ -153,13 +154,14 @@ public class VidaFluidoIlha2D : MonoBehaviour
                 Vector3Int pos = new Vector3Int(x, y, 0);
                 if (!tmAgua.HasTile(pos)) continue;
 
-                // Exigir pelo menos 1 célula inteira afastada de qualquer chão/ponte (8 vizinhos + própria célula)
+                // Exigir pelo menos 1 célula inteira afastada de qualquer chão/borda/ponte (8 vizinhos + própria célula)
                 bool encostaTerra = false;
                 for (int dx = -1; dx <= 1 && !encostaTerra; dx++)
                 {
                     for (int dy = -1; dy <= 1; dy++)
                     {
-                        if (tmChao.HasTile(new Vector3Int(x + dx, y + dy, 0)))
+                        Vector3Int nb = new Vector3Int(x + dx, y + dy, 0);
+                        if (tmChao.HasTile(nb) || (tmBorda != null && tmBorda.HasTile(nb)))
                         {
                             encostaTerra = true;
                             break;

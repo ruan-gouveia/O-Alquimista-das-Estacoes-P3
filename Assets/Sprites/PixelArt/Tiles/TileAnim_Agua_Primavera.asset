@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d87221642cc68441bbc3b203f7d8d7d, type: 3}
   m_Name: TileAnim_Agua_Primavera
   m_EditorClassIdentifier: Assembly-CSharp::TileAnimadoFluido
-  m_Sprite: {fileID: 21300000, guid: 47350a2b1e566b74892ecc9dcaa6303a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 83635a9f57a6eeb44bb6ceb6f4353b12, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
@@ -35,8 +35,38 @@ MonoBehaviour:
   m_Flags: 1
   m_ColliderType: 0
   _framesAnimacao:
-  - {fileID: 21300000, guid: 47350a2b1e566b74892ecc9dcaa6303a, type: 3}
-  - {fileID: 21300000, guid: 4d093b000c35f97448a8a9193028e42b, type: 3}
-  - {fileID: 21300000, guid: b37d9dac34ab0fc4ba75ce101d4ea4cb, type: 3}
-  - {fileID: 21300000, guid: 3d86fb9550cf4dd4b82f91b4602a37e5, type: 3}
-  _velocidadeAnimacao: 3.8
+  - {fileID: 21300000, guid: 83635a9f57a6eeb44bb6ceb6f4353b12, type: 3}
+  - {fileID: 21300000, guid: 81bd77f034a775c45bacf1f31bcadd01, type: 3}
+  - {fileID: 21300000, guid: b650a3278f966fb45b8ae2a84ccd34ea, type: 3}
+  - {fileID: 21300000, guid: 7b33e2064ede6bc48a416dc8f3fa60a0, type: 3}
+  - {fileID: 21300000, guid: 32b70488fdf48ba43a43f1571acbdbde, type: 3}
+  - {fileID: 21300000, guid: 59a38b1709f7ecc4f8c47611244bc846, type: 3}
+  _velocidadeAnimacao: 4.2
+  _framesQ00:
+  - {fileID: 21300000, guid: 83635a9f57a6eeb44bb6ceb6f4353b12, type: 3}
+  - {fileID: 21300000, guid: 81bd77f034a775c45bacf1f31bcadd01, type: 3}
+  - {fileID: 21300000, guid: b650a3278f966fb45b8ae2a84ccd34ea, type: 3}
+  - {fileID: 21300000, guid: 7b33e2064ede6bc48a416dc8f3fa60a0, type: 3}
+  - {fileID: 21300000, guid: 32b70488fdf48ba43a43f1571acbdbde, type: 3}
+  - {fileID: 21300000, guid: 59a38b1709f7ecc4f8c47611244bc846, type: 3}
+  _framesQ10:
+  - {fileID: 21300000, guid: 511ce54930275a44ab4f84cd2753f674, type: 3}
+  - {fileID: 21300000, guid: 11f79155f3a467040bc5d31b29826ca6, type: 3}
+  - {fileID: 21300000, guid: 10f7a2d23dec87445a6d37356d16185c, type: 3}
+  - {fileID: 21300000, guid: 0235aa0cc79f3d644971ccbd33ebfdaa, type: 3}
+  - {fileID: 21300000, guid: 874786918cbd79c418e679dfe8b322c6, type: 3}
+  - {fileID: 21300000, guid: 86c3c223ba49e4140b004307d114e79a, type: 3}
+  _framesQ01:
+  - {fileID: 21300000, guid: 2575dd0bd5d03cf40a501a5740418f97, type: 3}
+  - {fileID: 21300000, guid: e20f1259ef250414b8e883487ae9d5ba, type: 3}
+  - {fileID: 21300000, guid: 0b3d98f039eefc8439199f8205b44178, type: 3}
+  - {fileID: 21300000, guid: 5e297ac406694144489315faa7b9106b, type: 3}
+  - {fileID: 21300000, guid: a4c3375c7176d4843a1202158efd7e20, type: 3}
+  - {fileID: 21300000, guid: 38fc3de9eaaab8442a86570e4c78b9c4, type: 3}
+  _framesQ11:
+  - {fileID: 21300000, guid: d82d74c8959ff734a8dacb42cd13593d, type: 3}
+  - {fileID: 21300000, guid: b8151e5d172859043a900b8b3ca0d129, type: 3}
+  - {fileID: 21300000, guid: c241cdff98cbea74bae007240b9c3c38, type: 3}
+  - {fileID: 21300000, guid: b945ab267d0a3cd4ea14f1e2bc8f7fa2, type: 3}
+  - {fileID: 21300000, guid: 00b0c9426f2ba864bbe1a03b9e673ccb, type: 3}
+  - {fileID: 21300000, guid: b8eb0ac8e1144a846a2ed3cd927a0e34, type: 3}
