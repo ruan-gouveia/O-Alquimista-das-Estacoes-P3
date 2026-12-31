@@ -204,8 +204,10 @@ public static class ConfiguradorVidaAmbiental
             goMargem = tfMargem.gameObject;
         }
 
-        Tilemap tmMargem = goMargem.GetComponent<Tilemap>() ?? goMargem.AddComponent<Tilemap>();
-        TilemapRenderer trMargem = goMargem.GetComponent<TilemapRenderer>() ?? goMargem.AddComponent<TilemapRenderer>();
+        Tilemap tmMargem = goMargem.GetComponent<Tilemap>();
+        if (tmMargem == null) tmMargem = goMargem.AddComponent<Tilemap>();
+        TilemapRenderer trMargem = goMargem.GetComponent<TilemapRenderer>();
+        if (trMargem == null) trMargem = goMargem.AddComponent<TilemapRenderer>();
         TilemapRenderer trAgua = tmAgua.GetComponent<TilemapRenderer>();
 
         trMargem.sortingLayerName = "Default";
@@ -322,10 +324,12 @@ public static class ConfiguradorVidaAmbiental
 
     private static void ConfigurarVidaFluidoNaCena(int indiceIlha1a5)
     {
-        GameObject alvo = GameObject.Find("GridIlha") ?? GameObject.Find("GameManager");
+        GameObject alvo = GameObject.Find("GridIlha");
+        if (alvo == null) alvo = GameObject.Find("GameManager");
         if (alvo == null) return;
 
-        VidaFluidoIlha2D vida = alvo.GetComponent<VidaFluidoIlha2D>() ?? alvo.AddComponent<VidaFluidoIlha2D>();
+        VidaFluidoIlha2D vida = alvo.GetComponent<VidaFluidoIlha2D>();
+        if (vida == null) vida = alvo.AddComponent<VidaFluidoIlha2D>();
 
         Sprite[] ondas = new Sprite[4];
         Sprite[] bolhas = new Sprite[4];

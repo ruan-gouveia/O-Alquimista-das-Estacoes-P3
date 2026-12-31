@@ -1,0 +1,242 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66a9230145439f64e85da923563687e2, type: 3}
+  m_Name: TileMargem_Ilha02_Verao
+  m_EditorClassIdentifier: Assembly-CSharp::TileMargemFluido
+  m_Sprite: {fileID: 21300000, guid: b39e80fdb35020846bf1a9353fa1e92a, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.98}
+  m_Transform:
+    e00: 1
+    e01: 0
+    e02: 0
+    e03: 0
+    e10: 0
+    e11: 1
+    e12: 0
+    e13: 0
+    e20: 0
+    e21: 0
+    e22: 1
+    e23: 0
+    e30: 0
+    e31: 0
+    e32: 0
+    e33: 1
+  m_InstancedGameObject: {fileID: 0}
+  m_Flags: 1
+  m_ColliderType: 0
+  _spritesPorIndice:
+  - {fileID: 21300000, guid: b39e80fdb35020846bf1a9353fa1e92a, type: 3}
+  - {fileID: 21300000, guid: 0a88ccc9c137d9e458b5c1ffcae4b1b1, type: 3}
+  - {fileID: 21300000, guid: 5c45e05ba5f48764faf39921857aa00f, type: 3}
+  - {fileID: 21300000, guid: 6a42a39f665d1ea48a716be2d8f86df7, type: 3}
+  - {fileID: 21300000, guid: 75ba8d7d2ce96114e90d73ca868f391d, type: 3}
+  - {fileID: 21300000, guid: 90cdc47f931b5a24899c56f9f54667fd, type: 3}
+  - {fileID: 21300000, guid: 6a82bda4c939f8f45b4792c0df7ae0b7, type: 3}
+  - {fileID: 21300000, guid: 634ab93cd15d3584c8b220f5994514d4, type: 3}
+  - {fileID: 21300000, guid: 95be6f278b878bf459c0e14c4e0ee38d, type: 3}
+  - {fileID: 21300000, guid: 67bbdb2c0effeef43b62eb4f46d5bfea, type: 3}
+  - {fileID: 21300000, guid: f17e2a40aaab0e248a6eb004519de2e5, type: 3}
+  - {fileID: 21300000, guid: 9e4e72f58a713b646bbe8bfd055ddb67, type: 3}
+  - {fileID: 21300000, guid: 9af6f4ee4f71fb849b6b0ac768cedaa4, type: 3}
+  - {fileID: 21300000, guid: 63c23b19c6967f045afac64504ae1dcb, type: 3}
+  - {fileID: 21300000, guid: b1329e87cf269074188abe021f35bf74, type: 3}
+  - {fileID: 21300000, guid: f225741f14d92ab4697367c1808d3aaa, type: 3}
+  - {fileID: 21300000, guid: ebf40d6ccb42bc64a85c58e3eab40dd9, type: 3}
+  - {fileID: 21300000, guid: 91470838c133d6a488b1c61cb7bf8919, type: 3}
+  - {fileID: 21300000, guid: f9f0380d841ae5746b0447fdb7ee94de, type: 3}
+  - {fileID: 21300000, guid: 91cb418a283f251418c6f2939b61be81, type: 3}
+  - {fileID: 21300000, guid: a6238096ed8ca3c4b980c769e7610449, type: 3}
+  - {fileID: 21300000, guid: 062e7384f10c1894da7e0588da02ebda, type: 3}
+  - {fileID: 21300000, guid: d52c34df5661eea4f841a8fc0de6dd08, type: 3}
+  - {fileID: 21300000, guid: 10b448f97dd0f764dae34dac3bbd3810, type: 3}
+  - {fileID: 21300000, guid: 92016c773705ef84e82b1fde971e925b, type: 3}
+  - {fileID: 21300000, guid: a2046bc127b06064995e784039e3cf39, type: 3}
+  - {fileID: 21300000, guid: 49058bef1bf74a64c82e0922433e3e47, type: 3}
+  - {fileID: 21300000, guid: f80ef30180f6bbf47b2dfdbb7e8d34c6, type: 3}
+  - {fileID: 21300000, guid: b87bba191f830364bbbe9b91c3e94d31, type: 3}
+  - {fileID: 21300000, guid: aa1570158f89fed4f9feecb86aef4732, type: 3}
+  - {fileID: 21300000, guid: 4924fd8148a06f94da1662bf6d071a39, type: 3}
+  - {fileID: 21300000, guid: 035380079d807ae469f5900b8e0f9757, type: 3}
+  - {fileID: 21300000, guid: ba88ffbabe3d5aa48974fae114d728e2, type: 3}
+  - {fileID: 21300000, guid: d0e9b2db48d99274a83b2fa9128f2473, type: 3}
+  - {fileID: 21300000, guid: 9e5eb7ecf21334347ac771bf5a9afe14, type: 3}
+  - {fileID: 21300000, guid: fe6d9f72c2948e24280972de60b7915f, type: 3}
+  - {fileID: 21300000, guid: ef7ea21c67374ed448ad9664ab1d7115, type: 3}
+  - {fileID: 21300000, guid: a0f303cddfe0b714ebbfdd0749c55127, type: 3}
+  - {fileID: 21300000, guid: bf20d83162d3ca84d9bdb41addb1a00b, type: 3}
+  - {fileID: 21300000, guid: 9a4590691b0b8b342baa58735128b66f, type: 3}
+  - {fileID: 21300000, guid: bb2bbacecb6769249a2560ba70459d3f, type: 3}
+  - {fileID: 21300000, guid: 5bad24fad4dc44644ae2a31479c11e12, type: 3}
+  - {fileID: 21300000, guid: 02ce5f23d43892e4884cd3edc6eca872, type: 3}
+  - {fileID: 21300000, guid: e3a94d2e17fb62346b3438152cc169a4, type: 3}
+  - {fileID: 21300000, guid: 1b15fc0ae4ac27944b8402ddc02669ba, type: 3}
+  - {fileID: 21300000, guid: 7fbfcfa038586894fb2faaccf42812de, type: 3}
+  _corTint: {r: 1, g: 1, b: 1, a: 0.98}
+  _posicoes:
+  - {x: -15, y: -2, z: 0}
+  - {x: -15, y: -1, z: 0}
+  - {x: -15, y: 0, z: 0}
+  - {x: -15, y: 1, z: 0}
+  - {x: -15, y: 2, z: 0}
+  - {x: -14, y: -5, z: 0}
+  - {x: -14, y: -4, z: 0}
+  - {x: -14, y: -3, z: 0}
+  - {x: -14, y: -2, z: 0}
+  - {x: -14, y: 2, z: 0}
+  - {x: -14, y: 3, z: 0}
+  - {x: -14, y: 4, z: 0}
+  - {x: -14, y: 5, z: 0}
+  - {x: -13, y: -6, z: 0}
+  - {x: -13, y: -5, z: 0}
+  - {x: -13, y: 5, z: 0}
+  - {x: -13, y: 6, z: 0}
+  - {x: -12, y: -7, z: 0}
+  - {x: -12, y: -6, z: 0}
+  - {x: -12, y: 6, z: 0}
+  - {x: -12, y: 7, z: 0}
+  - {x: -11, y: -7, z: 0}
+  - {x: -11, y: 7, z: 0}
+  - {x: -10, y: -8, z: 0}
+  - {x: -10, y: -7, z: 0}
+  - {x: -10, y: 7, z: 0}
+  - {x: -10, y: 8, z: 0}
+  - {x: -9, y: -8, z: 0}
+  - {x: -9, y: 8, z: 0}
+  - {x: -8, y: -8, z: 0}
+  - {x: -8, y: 8, z: 0}
+  - {x: -7, y: -8, z: 0}
+  - {x: -7, y: 8, z: 0}
+  - {x: -6, y: -10, z: 0}
+  - {x: -6, y: -9, z: 0}
+  - {x: -6, y: -8, z: 0}
+  - {x: -6, y: 8, z: 0}
+  - {x: -6, y: 9, z: 0}
+  - {x: -5, y: -11, z: 0}
+  - {x: -5, y: -10, z: 0}
+  - {x: -5, y: 9, z: 0}
+  - {x: -5, y: 10, z: 0}
+  - {x: -4, y: -11, z: 0}
+  - {x: -4, y: 10, z: 0}
+  - {x: -3, y: -12, z: 0}
+  - {x: -3, y: -11, z: 0}
+  - {x: -3, y: 10, z: 0}
+  - {x: -3, y: 11, z: 0}
+  - {x: -2, y: -12, z: 0}
+  - {x: -2, y: 11, z: 0}
+  - {x: -1, y: -12, z: 0}
+  - {x: -1, y: 11, z: 0}
+  - {x: 0, y: -12, z: 0}
+  - {x: 0, y: 11, z: 0}
+  - {x: 1, y: -12, z: 0}
+  - {x: 1, y: 11, z: 0}
+  - {x: 2, y: -12, z: 0}
+  - {x: 2, y: 11, z: 0}
+  - {x: 3, y: -12, z: 0}
+  - {x: 3, y: 10, z: 0}
+  - {x: 3, y: 11, z: 0}
+  - {x: 4, y: -12, z: 0}
+  - {x: 4, y: 10, z: 0}
+  - {x: 5, y: -12, z: 0}
+  - {x: 5, y: -11, z: 0}
+  - {x: 5, y: -3, z: 0}
+  - {x: 5, y: 3, z: 0}
+  - {x: 5, y: 9, z: 0}
+  - {x: 5, y: 10, z: 0}
+  - {x: 6, y: -11, z: 0}
+  - {x: 6, y: -10, z: 0}
+  - {x: 6, y: -3, z: 0}
+  - {x: 6, y: -2, z: 0}
+  - {x: 6, y: 0, z: 0}
+  - {x: 6, y: 1, z: 0}
+  - {x: 6, y: 2, z: 0}
+  - {x: 6, y: 3, z: 0}
+  - {x: 6, y: 8, z: 0}
+  - {x: 6, y: 9, z: 0}
+  - {x: 7, y: -10, z: 0}
+  - {x: 7, y: -9, z: 0}
+  - {x: 7, y: -4, z: 0}
+  - {x: 7, y: -3, z: 0}
+  - {x: 7, y: -2, z: 0}
+  - {x: 7, y: -1, z: 0}
+  - {x: 7, y: 0, z: 0}
+  - {x: 7, y: 3, z: 0}
+  - {x: 7, y: 4, z: 0}
+  - {x: 7, y: 5, z: 0}
+  - {x: 7, y: 6, z: 0}
+  - {x: 7, y: 7, z: 0}
+  - {x: 7, y: 8, z: 0}
+  - {x: 8, y: -9, z: 0}
+  - {x: 8, y: -8, z: 0}
+  - {x: 8, y: -7, z: 0}
+  - {x: 8, y: -6, z: 0}
+  - {x: 8, y: -5, z: 0}
+  - {x: 8, y: -4, z: 0}
+  - {x: 10, y: -4, z: 0}
+  - {x: 10, y: -3, z: 0}
+  - {x: 10, y: -2, z: 0}
+  - {x: 10, y: -1, z: 0}
+  - {x: 10, y: 0, z: 0}
+  - {x: 10, y: 1, z: 0}
+  - {x: 10, y: 2, z: 0}
+  - {x: 10, y: 3, z: 0}
+  - {x: 10, y: 4, z: 0}
+  - {x: 11, y: -5, z: 0}
+  - {x: 11, y: -4, z: 0}
+  - {x: 11, y: 0, z: 0}
+  - {x: 11, y: 1, z: 0}
+  - {x: 11, y: 4, z: 0}
+  - {x: 11, y: 5, z: 0}
+  - {x: 11, y: 6, z: 0}
+  - {x: 12, y: -6, z: 0}
+  - {x: 12, y: -5, z: 0}
+  - {x: 12, y: 6, z: 0}
+  - {x: 13, y: -6, z: 0}
+  - {x: 13, y: 6, z: 0}
+  - {x: 13, y: 7, z: 0}
+  - {x: 14, y: -7, z: 0}
+  - {x: 14, y: -6, z: 0}
+  - {x: 14, y: 7, z: 0}
+  - {x: 15, y: -7, z: 0}
+  - {x: 15, y: 7, z: 0}
+  - {x: 16, y: -8, z: 0}
+  - {x: 16, y: -7, z: 0}
+  - {x: 16, y: 7, z: 0}
+  - {x: 17, y: -8, z: 0}
+  - {x: 17, y: 7, z: 0}
+  - {x: 18, y: -8, z: 0}
+  - {x: 18, y: 7, z: 0}
+  - {x: 19, y: -8, z: 0}
+  - {x: 19, y: 7, z: 0}
+  - {x: 20, y: -8, z: 0}
+  - {x: 20, y: 6, z: 0}
+  - {x: 20, y: 7, z: 0}
+  - {x: 21, y: -8, z: 0}
+  - {x: 21, y: -7, z: 0}
+  - {x: 21, y: 6, z: 0}
+  - {x: 22, y: -7, z: 0}
+  - {x: 22, y: -6, z: 0}
+  - {x: 22, y: 4, z: 0}
+  - {x: 22, y: 5, z: 0}
+  - {x: 22, y: 6, z: 0}
+  - {x: 23, y: -6, z: 0}
+  - {x: 23, y: -5, z: 0}
+  - {x: 23, y: -4, z: 0}
+  - {x: 23, y: -3, z: 0}
+  - {x: 23, y: -2, z: 0}
+  - {x: 23, y: -1, z: 0}
+  - {x: 23, y: 0, z: 0}
+  - {x: 23, y: 1, z: 0}
+  - {x: 23, y: 2, z: 0}
+  - {x: 23, y: 3, z: 0}
+  - {x: 23, y: 4, z: 0}
+  _indicesPorPosicao: 0f010101130f010102050101130f0205130f02051300030f0205130003000300030f010205130f02051300030f02051300030003000300030003000b19000321080c0c0b19210823080b07071a0b1921080b192107192107070707192107070707190f010101130f0101130f0205020501130f02030005130f020300030f0203000300030003000b1921080321080b07192107070707070707070719
