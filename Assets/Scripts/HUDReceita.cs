@@ -16,6 +16,14 @@ public class HUDReceita : MonoBehaviour
     [SerializeField] private Sprite _spriteEstrelaCheia;
     [SerializeField] private Sprite _spriteEstrelaVazia;
 
+    [Header("Boss Bar (Chefe da Ilha 5)")]
+    [SerializeField] private GameObject _painelBossBar;
+    [SerializeField] private Text _txtNomeBoss;
+    [SerializeField] private Text _txtFaseBoss;
+    [SerializeField] private Text _txtVidaBoss;
+    [SerializeField] private Image _imgBarraBoss;
+    [SerializeField] private RectTransform _rtBarraBoss;
+
     [Header("Contadores de Recursos (Ícone + Número)")]
     [SerializeField] private Text _txtQtdMadeira;
     [SerializeField] private Text _txtQtdPedra;
@@ -107,6 +115,8 @@ public class HUDReceita : MonoBehaviour
         RecursoMineravel.OnAvisoJogador += ExibirAvisoTemporario;
         PlayerAcoes.OnPromptInteracaoAlterado += AoAlterarPromptInteracao;
         PlayerAcoes.OnEstadoBombaAlterado += AoAlterarEstadoBomba;
+        ChefeGolemMagma.OnBossEstadoAlterado += AoAtualizarBossBar;
+        ChefeGolemMagma.OnBossCombateEncerrado += AoOcultarBossBar;
     }
 
     private void OnDisable()
@@ -123,12 +133,15 @@ public class HUDReceita : MonoBehaviour
         RecursoMineravel.OnAvisoJogador -= ExibirAvisoTemporario;
         PlayerAcoes.OnPromptInteracaoAlterado -= AoAlterarPromptInteracao;
         PlayerAcoes.OnEstadoBombaAlterado -= AoAlterarEstadoBomba;
+        ChefeGolemMagma.OnBossEstadoAlterado -= AoAtualizarBossBar;
+        ChefeGolemMagma.OnBossCombateEncerrado -= AoOcultarBossBar;
     }
 
     private void Start()
     {
         AtualizarHUD();
         AtualizarTextoAviso();
+        if (_painelBossBar != null) _painelBossBar.SetActive(false);
     }
 
     private void Update()
@@ -279,6 +292,36 @@ public class HUDReceita : MonoBehaviour
             _estrelasVitoria[i].sprite = cheia ? _spriteEstrelaCheia : _spriteEstrelaVazia;
             _estrelasVitoria[i].color = Color.white;
         }
+    }
+
+    private void AoAtualizarBossBar(string nome, int vidaAtual, int vidaMaxima, int fase)
+    {
+        if (_painelBossBar == null) return;
+        _painelBossBar.SetActive(true);
+
+        if (_txtNomeBoss != null) _txtNomeBoss.text = nome;
+        if (_txtFaseBoss != null)
+        {
+            _txtFaseBoss.text = fase >= 2 ? "FASE II — FÚRIA" : "FASE I";
+            _txtFaseBoss.color = fase >= 2
+                ? new Color(1f, 0.56f, 0.22f, 1f)
+                : new Color(1f, 0.90f, 0.48f, 1f);
+        }
+        if (_txtVidaBoss != null) _txtVidaBoss.text = $"{Mathf.Max(0, vidaAtual)} / {Mathf.Max(1, vidaMaxima)}";
+
+        float pct = Mathf.Clamp01((float)vidaAtual / Mathf.Max(1, vidaMaxima));
+        if (_rtBarraBoss != null) _rtBarraBoss.localScale = new Vector3(pct, 1f, 1f);
+        if (_imgBarraBoss != null)
+        {
+            _imgBarraBoss.color = fase >= 2
+                ? new Color(1f, 0.34f, 0.12f, 1f)
+                : new Color(0.92f, 0.22f, 0.18f, 1f);
+        }
+    }
+
+    private void AoOcultarBossBar()
+    {
+        if (_painelBossBar != null) _painelBossBar.SetActive(false);
     }
 
     private void AoAlterarVida(int vidaAtual, int vidaMaxima)

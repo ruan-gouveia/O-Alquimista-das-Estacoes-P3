@@ -6457,6 +6457,18 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -0.61333334
       objectReference: {fileID: 0}
+    - target: {fileID: 3115944490534675904, guid: 843cb09c136061142add509554a43a1b, type: 3}
+      propertyPath: _corBase.b
+      value: 0.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 3115944490534675904, guid: 843cb09c136061142add509554a43a1b, type: 3}
+      propertyPath: _corBase.g
+      value: 0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 3115944490534675904, guid: 843cb09c136061142add509554a43a1b, type: 3}
+      propertyPath: _corBase.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5282929395169248604, guid: 843cb09c136061142add509554a43a1b, type: 3}
       propertyPath: m_Name
       value: Recurso_VeioCristal_2
@@ -6570,63 +6582,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1001 &454661446
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4788194753646504741, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
-      propertyPath: m_Name
-      value: SFXManager
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
 --- !u!1 &469764107
 GameObject:
   m_ObjectHideFlags: 0
@@ -6785,6 +6740,18 @@ PrefabInstance:
     - target: {fileID: 1798885515581288294, guid: 843cb09c136061142add509554a43a1b, type: 3}
       propertyPath: m_LocalPosition.y
       value: -0.61333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 3115944490534675904, guid: 843cb09c136061142add509554a43a1b, type: 3}
+      propertyPath: _corBase.b
+      value: 0.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 3115944490534675904, guid: 843cb09c136061142add509554a43a1b, type: 3}
+      propertyPath: _corBase.g
+      value: 0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 3115944490534675904, guid: 843cb09c136061142add509554a43a1b, type: 3}
+      propertyPath: _corBase.r
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5282929395169248604, guid: 843cb09c136061142add509554a43a1b, type: 3}
       propertyPath: m_Name
@@ -6993,8 +6960,8 @@ MonoBehaviour:
   m_LightType: 4
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.5
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1
+  m_Color: {r: 1, g: 0.99215686, b: 0.9607843, a: 1}
+  m_Intensity: 0.96
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: 00000000
@@ -7378,6 +7345,18 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -0.61333334
       objectReference: {fileID: 0}
+    - target: {fileID: 3115944490534675904, guid: 843cb09c136061142add509554a43a1b, type: 3}
+      propertyPath: _corBase.b
+      value: 0.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 3115944490534675904, guid: 843cb09c136061142add509554a43a1b, type: 3}
+      propertyPath: _corBase.g
+      value: 0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 3115944490534675904, guid: 843cb09c136061142add509554a43a1b, type: 3}
+      propertyPath: _corBase.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5282929395169248604, guid: 843cb09c136061142add509554a43a1b, type: 3}
       propertyPath: m_Name
       value: Recurso_VeioCristal_5
@@ -7553,6 +7532,63 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1678344055165288643, guid: dc359316f02b20747b96326e7a1fa8b6, type: 3}
   m_PrefabInstance: {fileID: 700780094}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &702623492
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 210694443811235036, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4788194753646504741, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
+      propertyPath: m_Name
+      value: SFXManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 114d023d734c0ce458a138d54130afbb, type: 3}
 --- !u!1 &703073852
 GameObject:
   m_ObjectHideFlags: 0
@@ -8055,6 +8091,18 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 5675
       objectReference: {fileID: 0}
+    - target: {fileID: 1813135641051151338, guid: e7162475f8b7fc64286ed731ffa220f4, type: 3}
+      propertyPath: _corBase.b
+      value: 0.26
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813135641051151338, guid: e7162475f8b7fc64286ed731ffa220f4, type: 3}
+      propertyPath: _corBase.g
+      value: 0.48
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813135641051151338, guid: e7162475f8b7fc64286ed731ffa220f4, type: 3}
+      propertyPath: _corBase.r
+      value: 0.95
+      objectReference: {fileID: 0}
     - target: {fileID: 3755217238688778391, guid: e7162475f8b7fc64286ed731ffa220f4, type: 3}
       propertyPath: _vidaMaxima
       value: 9
@@ -8514,6 +8562,18 @@ PrefabInstance:
     - target: {fileID: 1798885515581288294, guid: 843cb09c136061142add509554a43a1b, type: 3}
       propertyPath: m_LocalPosition.y
       value: -0.61333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 3115944490534675904, guid: 843cb09c136061142add509554a43a1b, type: 3}
+      propertyPath: _corBase.b
+      value: 0.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 3115944490534675904, guid: 843cb09c136061142add509554a43a1b, type: 3}
+      propertyPath: _corBase.g
+      value: 0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 3115944490534675904, guid: 843cb09c136061142add509554a43a1b, type: 3}
+      propertyPath: _corBase.r
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5282929395169248604, guid: 843cb09c136061142add509554a43a1b, type: 3}
       propertyPath: m_Name
@@ -22022,6 +22082,18 @@ PrefabInstance:
     - target: {fileID: 1592472759507706026, guid: e7162475f8b7fc64286ed731ffa220f4, type: 3}
       propertyPath: m_SortingOrder
       value: 4755
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813135641051151338, guid: e7162475f8b7fc64286ed731ffa220f4, type: 3}
+      propertyPath: _corBase.b
+      value: 0.26
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813135641051151338, guid: e7162475f8b7fc64286ed731ffa220f4, type: 3}
+      propertyPath: _corBase.g
+      value: 0.48
+      objectReference: {fileID: 0}
+    - target: {fileID: 1813135641051151338, guid: e7162475f8b7fc64286ed731ffa220f4, type: 3}
+      propertyPath: _corBase.r
+      value: 0.95
       objectReference: {fileID: 0}
     - target: {fileID: 3755217238688778391, guid: e7162475f8b7fc64286ed731ffa220f4, type: 3}
       propertyPath: _vidaMaxima
@@ -82940,6 +83012,18 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -0.61333334
       objectReference: {fileID: 0}
+    - target: {fileID: 3115944490534675904, guid: 843cb09c136061142add509554a43a1b, type: 3}
+      propertyPath: _corBase.b
+      value: 0.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 3115944490534675904, guid: 843cb09c136061142add509554a43a1b, type: 3}
+      propertyPath: _corBase.g
+      value: 0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 3115944490534675904, guid: 843cb09c136061142add509554a43a1b, type: 3}
+      propertyPath: _corBase.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5282929395169248604, guid: 843cb09c136061142add509554a43a1b, type: 3}
       propertyPath: m_Name
       value: Recurso_VeioCristal_3
@@ -83449,6 +83533,18 @@ PrefabInstance:
     - target: {fileID: 1798885515581288294, guid: 843cb09c136061142add509554a43a1b, type: 3}
       propertyPath: m_LocalPosition.y
       value: -0.61333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 3115944490534675904, guid: 843cb09c136061142add509554a43a1b, type: 3}
+      propertyPath: _corBase.b
+      value: 0.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 3115944490534675904, guid: 843cb09c136061142add509554a43a1b, type: 3}
+      propertyPath: _corBase.g
+      value: 0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 3115944490534675904, guid: 843cb09c136061142add509554a43a1b, type: 3}
+      propertyPath: _corBase.r
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5282929395169248604, guid: 843cb09c136061142add509554a43a1b, type: 3}
       propertyPath: m_Name
@@ -84317,6 +84413,18 @@ PrefabInstance:
       propertyPath: _tituloEtapa3
       value: "Etapa 3/3 \u2014 Ess\xEAncia do Ver\xE3o"
       objectReference: {fileID: 0}
+    - target: {fileID: 6959356964194895525, guid: 1ac14bb6cf5d11c468780402dfb28cfe, type: 3}
+      propertyPath: _corBase.b
+      value: 0.34
+      objectReference: {fileID: 0}
+    - target: {fileID: 6959356964194895525, guid: 1ac14bb6cf5d11c468780402dfb28cfe, type: 3}
+      propertyPath: _corBase.g
+      value: 0.82
+      objectReference: {fileID: 0}
+    - target: {fileID: 6959356964194895525, guid: 1ac14bb6cf5d11c468780402dfb28cfe, type: 3}
+      propertyPath: _corBase.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7706218264611449254, guid: 1ac14bb6cf5d11c468780402dfb28cfe, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.2
@@ -84673,5 +84781,5 @@ SceneRoots:
   - {fileID: 892787842}
   - {fileID: 2074600139}
   - {fileID: 937530101}
-  - {fileID: 454661446}
   - {fileID: 1711913257}
+  - {fileID: 702623492}

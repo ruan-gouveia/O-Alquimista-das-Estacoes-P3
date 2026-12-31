@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 6643874364483765326}
   - component: {fileID: 7026090106570193234}
   - component: {fileID: 2356889015692388670}
-  - component: {fileID: 7479884742286908425}
   - component: {fileID: 4646206903822989507}
   - component: {fileID: 6472014446095001570}
+  - component: {fileID: 7114601975810381562}
   m_Layer: 0
   m_Name: Inimigo_GolemMagma_Chefe
   m_TagString: Untagged
@@ -36,6 +36,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3460774561071511890}
+  - {fileID: 7262846191264171460}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &6643874364483765326
@@ -122,7 +123,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 1
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!58 &2356889015692388670
 CircleCollider2D:
@@ -160,36 +161,6 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: -0.1}
   m_Radius: 0.36
---- !u!114 &7479884742286908425
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3506593540723194410}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eb440d399e82b2748a629adab0080612, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InimigoElemental
-  _vidaMaxima: 15
-  _velocidade: 1.65
-  _dano: 2
-  _raioDeteccao: 8.5
-  _tempoRecargaAtaque: 1.2
-  _forcaKnockback: 4
-  _prefabDrop: {fileID: 270336401173777085, guid: 38a5906934977c1438c2a686396133fa, type: 3}
-  _quantidadeDrop: 3
-  _comportamento: 4
-  _prefabProjetil: {fileID: 9146292944510878284, guid: 162dbc982fffad14f87ba6aa9cdc67b7, type: 3}
-  _distanciaAtaqueEspecial: 8.5
-  _cooldownEspecial: 3.2
-  _velocidadeDash: 9.5
-  _duracaoTelegraph: 0.7
-  _duracaoDash: 0.35
-  _multiplicadorLentidao: 0.6
-  _duracaoLentidao: 2.5
-  _quantidadeProjeteisRadial: 6
 --- !u!114 &4646206903822989507
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -235,6 +206,41 @@ MonoBehaviour:
   _intervaloParticulaPasso: 0.36
   _amplitudeLevitacao: 0.08
   _velocidadeLevitacao: 3.2
+--- !u!114 &7114601975810381562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3506593540723194410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf53d27d315351447b3c38940a338e1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChefeGolemMagma
+  _nomeBoss: "GOLEM DE MAGMA \u2022 GUARDI\xC3O DA CALDEIRA"
+  _vidaMaxima: 20
+  _danoContato: 2
+  _danoSismico: 2
+  _velocidadeFase1: 1.85
+  _velocidadeFase2: 2.35
+  _raioAtivacaoArena: 7.8
+  _raioDesativacao: 14.5
+  _tempoRecargaContato: 1.15
+  _raioGolpeSismico: 2.6
+  _duracaoTelegrafoSismico: 0.85
+  _duracaoRecuperacaoFase1: 1
+  _duracaoTelegrafoInvestida: 0.65
+  _duracaoInvestida: 0.42
+  _velocidadeInvestida: 10.5
+  _duracaoTelegrafoErupcao: 0.9
+  _duracaoRecuperacaoFase2: 1.1
+  _cooldownEntreEspeciaisFase1: 2.6
+  _cooldownEntreEspeciaisFase2: 2
+  _prefabBolaFogo: {fileID: 9146292944510878284, guid: 162dbc982fffad14f87ba6aa9cdc67b7, type: 3}
+  _prefabDropEssencia: {fileID: 270336401173777085, guid: 38a5906934977c1438c2a686396133fa, type: 3}
+  _quantidadeDropEssencia: 4
+  _recompensaEssenciasPuras: 3
 --- !u!1 &5342814627098252351
 GameObject:
   m_ObjectHideFlags: 0
@@ -326,3 +332,106 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &6527950395846888026
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7262846191264171460}
+  - component: {fileID: 2155270440394118966}
+  - component: {fileID: 5795807943126270193}
+  m_Layer: 0
+  m_Name: LuzChefe
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7262846191264171460
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6527950395846888026}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1678344055165288643}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2155270440394118966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6527950395846888026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 2
+  m_LightType: 3
+  m_BlendStyleIndex: 0
+  m_FalloffIntensity: 0.65
+  m_Color: {r: 1, g: 0.44, b: 0.14, a: 1}
+  m_Intensity: 0.85
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: 00000000
+  m_LightCookieSprite: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 3
+  m_NormalMapQuality: 2
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 1
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_LocalBounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 0.8
+  m_PointLightOuterRadius: 3.3
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
+--- !u!114 &5795807943126270193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6527950395846888026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0e3d5ba06dd5941b624df4493bc15a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LuzPulsante2D
+  _corBase: {r: 1, g: 0.44, b: 0.14, a: 1}
+  _intensidadeBase: 0.85
+  _amplitudeIntensidade: 0.16
+  _raioExternoBase: 3.3
+  _amplitudeRaio: 0.25
+  _velocidadePulso: 3

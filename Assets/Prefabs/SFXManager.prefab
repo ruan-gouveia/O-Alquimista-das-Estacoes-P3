@@ -156,3 +156,4 @@ MonoBehaviour:
   _sfxBombaExplosao: {fileID: 8300000, guid: 0a3706f33b129c647affbb2b0add051b, type: 3}
   _sfxEscudoAtivar: {fileID: 8300000, guid: 35a124b84ae5a8047898754d43f935ea, type: 3}
   _sfxEscudoQuebrar: {fileID: 8300000, guid: a5a14e0748cff7947913fbf71bac5267, type: 3}
+  _sfxBossRugido: {fileID: 8300000, guid: 9bff78b93bbaf914ebe1bc2ece1ff6f1, type: 3}

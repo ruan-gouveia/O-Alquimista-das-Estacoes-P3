@@ -59,6 +59,7 @@ public class Caldeirao : MonoBehaviour
     private bool _receitaConcluida;
 
     private SpriteRenderer _spriteRenderer;
+    private LuzPulsante2D _luzCaldeirao;
     private Color _corOriginal;
     private Vector3 _escalaOriginal;
     private Coroutine _rotinaFeedback;
@@ -124,6 +125,7 @@ public class Caldeirao : MonoBehaviour
         {
             _particulasBolhas = GetComponentInChildren<ParticleSystem>();
         }
+        _luzCaldeirao = GetComponentInChildren<LuzPulsante2D>();
     }
 
     private void OnDestroy()
@@ -288,6 +290,11 @@ public class Caldeirao : MonoBehaviour
         _emFervuraFinal = true;
         _tempoRestanteFervura = _duracaoFervura;
         AtualizarCorBolhas(new Color(1f, 0.86f, 0.22f, 1f), new Color(1f, 0.96f, 0.65f, 1f), 22f);
+        if (_luzCaldeirao != null)
+        {
+            _luzCaldeirao.DefinirCorOverride(true, new Color(1f, 0.86f, 0.28f, 1f));
+            _luzCaldeirao.DefinirMultiplicador(1.75f, 2.5f, 1.35f);
+        }
 
         if (_spriteRenderer != null) _spriteRenderer.color = _corCompleta;
         EfeitosVisuais2D.CriarBurstParticulas(transform.position + Vector3.up * 0.35f, new Color(1f, 0.88f, 0.25f, 1f), 28, 3.8f);
@@ -301,6 +308,10 @@ public class Caldeirao : MonoBehaviour
         _emFervuraFinal = false;
         _receitaConcluida = true;
         transform.localScale = _escalaOriginal;
+        if (_luzCaldeirao != null)
+        {
+            _luzCaldeirao.DefinirMultiplicador(1.25f, 1.1f, 1.15f);
+        }
         EfeitosVisuais2D.CriarBurstParticulas(transform.position + Vector3.up * 0.35f, new Color(1f, 0.92f, 0.32f, 1f), 32, 4.2f);
         Debug.Log("RECEITA COMPLETA! Ilha purificada!");
         OnReceitaAlterada?.Invoke();

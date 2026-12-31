@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 public static class EfeitosVisuais2D
@@ -160,6 +161,24 @@ public static class EfeitosVisuais2D
         // Onda de choque externa delimitando o raio de dano em área
         CriarOndaExplosao(posicao, raioFinal, new Color(1f, 0.56f, 0.14f, 0.92f), 0.28f);
         CriarOndaExplosao(posicao, raioFinal * 0.78f, new Color(0.45f, 0.96f, 1f, 0.75f), 0.22f);
+        CriarFlashLuz2D(posicao, new Color(1f, 0.68f, 0.24f, 1f), 1.65f, raioFinal * 1.6f, 0.28f);
+    }
+
+    public static void CriarFlashLuz2D(Vector3 posicao, Color cor, float intensidade = 1.4f, float raio = 3.0f, float duracao = 0.25f)
+    {
+        GameObject go = new GameObject("FlashLuz2D");
+        go.transform.position = new Vector3(posicao.x, posicao.y, 0f);
+
+        Light2D luz = go.AddComponent<Light2D>();
+        luz.lightType = Light2D.LightType.Point;
+        luz.color = cor;
+        luz.intensity = intensidade;
+        luz.pointLightOuterRadius = raio;
+        luz.pointLightInnerRadius = raio * 0.2f;
+        luz.falloffIntensity = 0.65f;
+
+        FlashLuz2DComportamento comp = go.AddComponent<FlashLuz2DComportamento>();
+        comp.Inicializar(luz, intensidade, raio, duracao);
     }
 
     private static Sprite _spriteAnel;
@@ -424,6 +443,38 @@ public class ExplosaoAreaComportamento : MonoBehaviour
             _sr.color = cor;
         }
 
+        if (_tempo >= _duracao)
+        {
+            Destroy(gameObject);
+        }
+    }
+}
+
+public class FlashLuz2DComportamento : MonoBehaviour
+{
+    private Light2D _luz;
+    private float _intensidadeInicial;
+    private float _raioInicial;
+    private float _duracao = 0.25f;
+    private float _tempo;
+
+    public void Inicializar(Light2D luz, float intensidade, float raio, float duracao)
+    {
+        _luz = luz;
+        _intensidadeInicial = intensidade;
+        _raioInicial = raio;
+        _duracao = Mathf.Max(0.06f, duracao);
+    }
+
+    private void Update()
+    {
+        _tempo += Time.deltaTime;
+        float p = Mathf.Clamp01(_tempo / _duracao);
+        if (_luz != null)
+        {
+            _luz.intensity = Mathf.Lerp(_intensidadeInicial, 0f, p);
+            _luz.pointLightOuterRadius = Mathf.Lerp(_raioInicial, _raioInicial * 1.25f, p);
+        }
         if (_tempo >= _duracao)
         {
             Destroy(gameObject);

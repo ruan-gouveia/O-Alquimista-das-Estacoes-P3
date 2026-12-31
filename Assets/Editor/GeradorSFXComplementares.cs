@@ -63,6 +63,7 @@ public static class GeradorSFXComplementares
         SalvarWav("sfx_bomba_explosao.wav", SintetizarBombaExplosao());
         SalvarWav("sfx_escudo_ativar.wav", SintetizarEscudoAtivar());
         SalvarWav("sfx_escudo_quebrar.wav", SintetizarEscudoQuebrar());
+        SalvarWav("sfx_boss_rugido.wav", SintetizarBossRugido());
     }
 
     private static float[] SintetizarColeta()
@@ -314,6 +315,32 @@ public static class GeradorSFXComplementares
         return samples;
     }
 
+    private static float[] SintetizarBossRugido()
+    {
+        // Rugido grave vulcânico + tremor sísmico (~0.58s)
+        float duracao = 0.58f;
+        float[] samples = CriarBuffer(duracao);
+        double faseA = 0;
+        double faseB = 0;
+        var rng = new System.Random(515);
+        float lowNoise = 0f;
+        for (int i = 0; i < samples.Length; i++)
+        {
+            float p = (float)i / samples.Length;
+            float fA = Mathf.Lerp(135f, 52f, Mathf.Pow(p, 0.65f)) + Mathf.Sin(p * 32f) * 10f;
+            float fB = fA * 1.48f;
+            faseA += 2.0 * Math.PI * fA / SampleRate;
+            faseB += 2.0 * Math.PI * fB / SampleRate;
+            float raw = (float)rng.NextDouble() * 2f - 1f;
+            lowNoise = Mathf.Lerp(lowNoise, raw, 0.14f);
+            float growl = (Triangle((float)(faseA / (2.0 * Math.PI))) * 0.55f + Mathf.Sign(Mathf.Sin((float)faseB)) * 0.22f);
+            float rumble = lowNoise * 0.45f;
+            float env = Envelope(p, 0.06f) * Mathf.Pow(1f - p, 0.75f);
+            samples[i] = (growl + rumble) * env * 0.72f;
+        }
+        return samples;
+    }
+
     private static float[] SintetizarArpejo(float[] notas, float durNota, float amplitude, bool senoSuave)
     {
         float[] samples = CriarBuffer(notas.Length * durNota);
@@ -435,6 +462,7 @@ public static class GeradorSFXComplementares
         so.FindProperty("_sfxBombaExplosao").objectReferenceValue = CarregarClip("sfx_bomba_explosao.wav");
         so.FindProperty("_sfxEscudoAtivar").objectReferenceValue = CarregarClip("sfx_escudo_ativar.wav");
         so.FindProperty("_sfxEscudoQuebrar").objectReferenceValue = CarregarClip("sfx_escudo_quebrar.wav");
+        so.FindProperty("_sfxBossRugido").objectReferenceValue = CarregarClip("sfx_boss_rugido.wav");
         so.ApplyModifiedPropertiesWithoutUndo();
 
         PrefabUtility.SaveAsPrefabAsset(root, CaminhoPrefabSFX);

@@ -226,6 +226,14 @@ public class PlayerAcoes : MonoBehaviour
                 inimigo.ReceberDano(danoCombate, dirEmpurrao.normalized, multKnockback);
             }
 
+            ChefeGolemMagma chefe = atingidos[i].GetComponent<ChefeGolemMagma>();
+            if (chefe != null)
+            {
+                Vector2 dirEmpurrao = ((Vector2)chefe.transform.position - (Vector2)transform.position);
+                if (dirEmpurrao.sqrMagnitude < 0.001f) dirEmpurrao = direcao;
+                chefe.ReceberDano(danoCombate, dirEmpurrao.normalized, multKnockback);
+            }
+
             FendaElemental fenda = atingidos[i].GetComponent<FendaElemental>();
             if (fenda != null)
             {

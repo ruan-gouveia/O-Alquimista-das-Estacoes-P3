@@ -94,6 +94,7 @@ public class BombaAlquimica : MonoBehaviour
         }
 
         if (other.GetComponent<InimigoElemental>() != null ||
+            other.GetComponent<ChefeGolemMagma>() != null ||
             other.GetComponent<FendaElemental>() != null ||
             other.GetComponent<RecursoMineravel>() != null)
         {
@@ -125,6 +126,15 @@ public class BombaAlquimica : MonoBehaviour
                 Vector2 dirEmpurrao = (Vector2)inimigo.transform.position - centro;
                 if (dirEmpurrao.sqrMagnitude < 0.001f) dirEmpurrao = _direcao;
                 inimigo.ReceberDano(danoCombate, dirEmpurrao.normalized, _multiplicadorKnockback);
+                continue;
+            }
+
+            ChefeGolemMagma chefe = col.GetComponent<ChefeGolemMagma>();
+            if (chefe != null)
+            {
+                Vector2 dirEmpurrao = (Vector2)chefe.transform.position - centro;
+                if (dirEmpurrao.sqrMagnitude < 0.001f) dirEmpurrao = _direcao;
+                chefe.ReceberDano(danoCombate, dirEmpurrao.normalized, _multiplicadorKnockback);
                 continue;
             }
 

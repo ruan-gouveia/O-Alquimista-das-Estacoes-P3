@@ -81,6 +81,15 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        LuzPulsante2D luzPlayer = GetComponentInChildren<LuzPulsante2D>(true);
+        if (luzPlayer != null && TemaEstacao.Instance != null && TemaEstacao.Instance.IndiceIlha == 5)
+        {
+            luzPlayer.DefinirMultiplicador(1.75f, 1.1f, 1.25f);
+        }
+    }
+
     private void Update()
     {
         if (Time.timeScale <= 0f) return;
