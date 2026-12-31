@@ -2,19 +2,22 @@
 
 ## Trilha 3 — Projeto Individual
 - **Repositório atual (fork):** `ruan-gouveia/O-Alquimista-das-Estacoes-P3` (Unity `6000.4.6f1`, 2D Top-Down URP, MCP conectado).
-- **Branch atual:** `feat/save-mentor-upgrades` (criada a partir da `main` `9adfd2c` após merges dos PRs #1 e #2 — pronta para teste manual na Unity antes de push/PR).
-- **Base herdada + Sprint 1 (já na `main`):**
-  - 7 cenas (`Menu` → `Ilha_01_Primavera..Ilha_05_Vulcanica` → `VitoriaFinal`), trilhas/SFX completos (`13/13`), UI pixel art, Dash Alquímico (`Shift`), Bomba Alquímica (`R` segurar + Clique lançar) e Escudo Elemental (`C`).
+- **Branch atual:** `feat/atmosfera-luz-boss` (a partir da `main` `c572c0d` — pronta para revisão visual na Unity antes de push/PR).
+- **Padrão visual e Git (`AGENTS.md`):** pixel art detalhada em `32 PPU` (`FilterMode.Point`, `Uncompressed`, zero mixels) e commits atômicos separados por passo lógico.
+- **Base concluída na `main` (Sprints 1 e 2):**
+  - 7 cenas (`Menu` → `Ilha_01_Primavera..Ilha_05_Vulcanica` → `VitoriaFinal`), Dash (`Shift`), Bomba (`R` + Clique), Escudo (`C`), Save em 3 slots JSON (`SaveManager`), Mapa de Ilhas, NPC Mentor (`NPC_Mentor.prefab`) com 4 upgrades permanentes, cronômetro, Essências Puras e estrelas.
 
-## Sprint 2 Implementada (`feat/save-mentor-upgrades`)
-- **Save Persistente de 3 Slots (`SaveManager.cs` + `SaveManager.prefab`):** 3 arquivos JSON independentes (`save_slot_1..3.json` em `Application.persistentDataPath`) com `ilhaMaisAltaDesbloqueada`, `essenciasPuras`, `estrelasPorIlha[5]`, `melhoresTempos[5]` e níveis dos 4 upgrades, além de modo seguro em memória ao abrir ilhas direto no Editor.
-- **Menu de 3 Slots e Mapa de Ilhas (`MenuManager.cs` + `Menu.unity`):** `PainelSlotsSave` (Novo Jogo / Continuar / Apagar com confirmação `Confirmar`/`Cancelar`) e `PainelSelecaoIlhas` (5 ilhas com estrelas, melhor tempo, cadeado e botão Trocar Slot).
-- **NPC Mentor Alquímico e 4 Upgrades Permanentes (`NPCMentorAlquimico.cs` + `NPC_Mentor.prefab`):** 4 frames animados pixel art (`NPC_Mentor_Idle_0..3.png`) + ícones `UI_EstrelaCheia`, `UI_EstrelaVazia`, `UI_EssenciaPura`, `UI_Cadeado`. Posicionado em área livre do acampamento das 5 ilhas (`>= 2.5u` de `Player`/`Bancada`/`Caldeirao`). Upgrades: **Vigor Alquímico** (`5→6→7` corações), **Maestria de Coleta** (`+1` mineração/nv), **Passos de Vento** (`-0.3s` Dash/nv) e **Poder Elemental** (`+1` Espada/Bomba/nv).
-- **Essências Puras, Cronômetro e Estrelas (`GameManager.cs`, `FendaElemental.cs`, `TemaEstacao.cs`, `HUDReceita.cs`):** `+1` Essência Pura por Fenda selada, `+3` + `+1`/nova estrela ao purificar ilha, cronômetro `mm:ss` + Essências Puras no topo-centro (`PainelProgressoHUD`), metas `180/210/240/270/300s`, barra de até `7` corações sem colidir com `PainelDash`, `PainelMentor` e estrelas no `PainelVitoria`.
+## Sprint 3 Implementada (`feat/atmosfera-luz-boss`)
+- **Upgrade Visual `32x32` (`32 PPU`) de Fluidos, Terrenos e Margens (`GeradorSpritesPixelArt.Terreno32PPU.cs`, `TileAnimadoFluido.cs`, `TileMargemFluido.cs`, `ConfiguradorVidaAmbiental.cs`):**
+  - **Fluidos toroidais `2x2` (`64x64` → 4 quadrantes `32x32`, `6` frames em loop sem emenda):** lava Worley/Voronoi incandescente (`#C42800`..`#FFF59E`) na Ilha 5 e água sazonal com cáusticas celulares delicadas nas Ilhas 1–4.
+  - **Margens automáticas (`Tilemap_MargemFluido`, 46 máscaras blob `32x32`, sorting `-17`):** espuma branca nítida abraçando toda a costa nas Ilhas 1–4 (`132`, `156`, `199`, `243` células) e lábio basáltico com brilho incandescente na Ilha 5 (`254` células).
+  - **Terrenos, penhascos, pontes e FX em `32x32` (`32 PPU`):** todos os 21 tiles de chão/borda (incluindo areia ondulada no Verão e basalto rachado com veios de magma na Vulcânica), 6 tiles de ponte e sprites FX do `VidaFluidoIlha2D` (ondas, respingos, peixes, bolhas e gotas de lava).
+- **Cerejeiras, Clima Denso, Iluminação 2D URP e Chefe Golem de Magma:**
+  - `Arvore_Primavera_Cerejeira.png` + `ClimaEstacao2D.cs` em 2 camadas (~95–127 partículas), `Global Light 2D` legível + `LuzPulsante2D.cs`, `ChefeGolemMagma.cs` (`20 HP`, 2 fases, `+3` Essências Puras) + `PainelBossBar`.
 
 ## Validação Realizada
-- `script recompile` e `console status`: `0` erros e `0` warnings; `MissingScripts = 0` nas 7 cenas; `Tilemap_ColisaoAgua` íntegra nas 5 ilhas (`40..67` shapes).
-- Play Mode via MCP + screenshots: criação Slots 1 e 2 + exclusão confirmada do Slot 2 preservando Slot 1, compra de Vigor (6 corações limpos ao lado de `PainelDash`) e Passos de Vento (`1.8s → 1.5s`), vitória na Ilha 1 gravando 3★ + desbloqueio da Ilha 2 em `save_slot_1.json` (arquivos de teste limpos ao final) e modo temporário no Editor confirmado sem gravar JSON.
+- `script recompile` e `console status`: `0` erros e `0` warnings; `MissingScripts = 0` nas 5 ilhas; `Tilemap_ColisaoAgua` íntegra (`40`, `50`, `56`, `64` e `67` shapes) e `TileAnimadoFluido` (`2x2`, `6` frames) ativo em todas as 5 ilhas.
+- Play Mode + capturas via MCP verificadas em `Ilha_01_Primavera`, `Ilha_02_Verao` e `Ilha_05_Vulcanica` (zero emendas/grade nos fluidos, espuma/borda incandescente nítida e harmonia com o chão `32x32`).
 
 ## Próximos Passos
-- Aguardar teste manual do usuário na Unity antes de rodar `git push -u origin feat/save-mentor-upgrades` e abrir PR para a `main`.
+- Aguardar conferência visual do usuário na Unity antes de rodar `git push -u origin feat/atmosfera-luz-boss`, abrir PR ou avançar para o upgrade `32 PPU` dos personagens/props.

@@ -44,6 +44,11 @@ public class TemaEstacao : MonoBehaviour
         Instance = this;
     }
 
+    private void Start()
+    {
+        ClimaEstacao2D.GarantirNaCena(IndiceIlha);
+    }
+
     private void OnDestroy()
     {
         if (Instance == this) Instance = null;

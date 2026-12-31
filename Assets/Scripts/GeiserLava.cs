@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 [RequireComponent(typeof(SpriteRenderer))]
 public class GeiserLava : MonoBehaviour
@@ -23,6 +24,7 @@ public class GeiserLava : MonoBehaviour
     [SerializeField] private int _dano = 1;
 
     private SpriteRenderer _spriteRenderer;
+    private Light2D _luzGeiser;
     private EstadoGeiser _estado = EstadoGeiser.Inativo;
     private float _cronometroEstado;
     private float _proximoPulsoParticula;
@@ -37,6 +39,7 @@ public class GeiserLava : MonoBehaviour
         {
             _spriteRenderer.sortingOrder = -6;
         }
+        _luzGeiser = GetComponentInChildren<Light2D>(true);
     }
 
     private void Start()
@@ -71,6 +74,12 @@ public class GeiserLava : MonoBehaviour
                 {
                     _proximoPulsoParticula = Time.time + 0.25f;
                     EfeitosVisuais2D.CriarBurstParticulas(_posicaoBase, new Color(1f, 0.58f, 0.14f, 1f), 4, 1.5f);
+                }
+                if (_luzGeiser != null)
+                {
+                    _luzGeiser.enabled = true;
+                    _luzGeiser.intensity = 0.60f + Mathf.PingPong(Time.time * 2.2f, 0.35f);
+                    _luzGeiser.pointLightOuterRadius = 2.4f;
                 }
                 if (_cronometroEstado >= _duracaoAviso)
                 {
@@ -117,7 +126,28 @@ public class GeiserLava : MonoBehaviour
             EstadoGeiser.Erupcao => _spriteErupcao,
             _ => _spriteInativo
         };
-        if (alvo != null) _spriteRenderer.sprite = alvo;
+        if (_spriteRenderer != null && alvo != null) _spriteRenderer.sprite = alvo;
+        if (_luzGeiser != null)
+        {
+            if (_estado == EstadoGeiser.Inativo)
+            {
+                _luzGeiser.enabled = false;
+            }
+            else if (_estado == EstadoGeiser.Aviso)
+            {
+                _luzGeiser.enabled = true;
+                _luzGeiser.color = new Color(1f, 0.62f, 0.18f, 1f);
+                _luzGeiser.intensity = 0.72f;
+                _luzGeiser.pointLightOuterRadius = 2.4f;
+            }
+            else
+            {
+                _luzGeiser.enabled = true;
+                _luzGeiser.color = new Color(1f, 0.42f, 0.12f, 1f);
+                _luzGeiser.intensity = 1.55f;
+                _luzGeiser.pointLightOuterRadius = 3.5f;
+            }
+        }
     }
 
     private void VerificarDanoNoRaio()

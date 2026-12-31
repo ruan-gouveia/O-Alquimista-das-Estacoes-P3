@@ -22,6 +22,7 @@ public class SFXManager : MonoBehaviour
     [SerializeField] private AudioClip _sfxBombaExplosao;
     [SerializeField] private AudioClip _sfxEscudoAtivar;
     [SerializeField] private AudioClip _sfxEscudoQuebrar;
+    [SerializeField] private AudioClip _sfxBossRugido;
 
     private void Awake()
     {
@@ -90,4 +91,5 @@ public class SFXManager : MonoBehaviour
     public void TocarEscudoAtivar() => TocarSFX(_sfxEscudoAtivar, 0.04f, 0.84f);
     public void TocarEscudoAbsorver() => TocarSFX(_sfxEscudoAtivar, 0.12f, 0.92f);
     public void TocarEscudoQuebrar() => TocarSFX(_sfxEscudoQuebrar, 0.06f, 0.90f);
+    public void TocarBossRugido() => TocarSFX(_sfxBossRugido, 0.04f, 0.96f);
 }

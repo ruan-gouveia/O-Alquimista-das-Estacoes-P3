@@ -58,8 +58,9 @@ public class ProjetilInimigo : MonoBehaviour
     {
         if (other == null) return;
 
-        // Ignorar inimigos, fendas, outros projéteis e colisores de água/lava
+        // Ignorar inimigos, chefe, fendas, outros projéteis e colisores de água/lava
         if (other.GetComponent<InimigoElemental>() != null ||
+            other.GetComponent<ChefeGolemMagma>() != null ||
             other.GetComponent<FendaElemental>() != null ||
             other.GetComponent<ProjetilInimigo>() != null ||
             other.GetComponent<TilemapCollider2D>() != null ||
@@ -80,6 +81,10 @@ public class ProjetilInimigo : MonoBehaviour
                 playerVida.TomarDano(_dano);
             }
             EfeitosVisuais2D.CriarBurstParticulas(transform.position, _corParticula, 10, 2.4f);
+            if (_corParticula.r > 0.8f && _corParticula.g < 0.7f)
+            {
+                EfeitosVisuais2D.CriarFlashLuz2D(transform.position, _corParticula, 1.15f, 2.4f, 0.18f);
+            }
             Destroy(gameObject);
             return;
         }
