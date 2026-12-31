@@ -37,9 +37,45 @@ public static partial class GeradorSpritesPixelArt
         GerarPersonagensEInimigosAnimados(sobrescrever);
         GerarItensTaticos(sobrescrever);
         GerarSpritesMentorEProgresso(sobrescrever);
+        GerarAtmosferaEFluidos(sobrescrever);
 
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
         ConfigurarImportacaoTodos();
+    }
+
+    [MenuItem("Alquimista/Gerar Sprites Atmosfera e Fluidos")]
+    public static void GerarAtmosferaEFluidosMenu()
+    {
+        if (!Directory.Exists(PastaPixelArt)) Directory.CreateDirectory(PastaPixelArt);
+        if (!Directory.Exists(PastaUI)) Directory.CreateDirectory(PastaUI);
+
+        GerarAtmosferaEFluidos(true);
+        AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+
+        ConfigurarImporter($"{PastaPixelArt}/Arvore_Primavera_Cerejeira.png", 24f, Vector4.zero);
+        ConfigurarImporter($"{PastaPixelArt}/Decor_PetalasCaidas.png", 16f, Vector4.zero);
+
+        string[] prefixosFluid =
+        {
+            "Tile_Agua_Primavera_", "Tile_Agua_Verao_", "Tile_Agua_Outono_", "Tile_Agua_Inverno_", "Tile_Lava_Vulcanica_"
+        };
+        foreach (string pref in prefixosFluid)
+        {
+            for (int f = 0; f < 4; f++) ConfigurarImporter($"{PastaPixelArt}/{pref}{f}.png", 16f, Vector4.zero);
+        }
+
+        for (int f = 0; f < 4; f++)
+        {
+            ConfigurarImporter($"{PastaPixelArt}/FX_OndaAgua_{f}.png", 16f, Vector4.zero);
+            ConfigurarImporter($"{PastaPixelArt}/FX_BolhaLava_{f}.png", 16f, Vector4.zero);
+        }
+        for (int f = 0; f < 3; f++)
+        {
+            ConfigurarImporter($"{PastaPixelArt}/FX_RespingoAgua_{f}.png", 16f, Vector4.zero);
+        }
+        ConfigurarImporter($"{PastaPixelArt}/FX_PeixeSalto.png", 16f, Vector4.zero);
+        ConfigurarImporter($"{PastaPixelArt}/FX_RespingoLava.png", 16f, Vector4.zero);
+        Debug.Log("[GeradorSpritesPixelArt] Sprites de Cerejeira, água/lava animadas (4 frames) e FX ambientais gerados!");
     }
 
     [MenuItem("Alquimista/Gerar Sprites Mentor e Progresso")]
@@ -1836,5 +1872,404 @@ public static partial class GeradorSpritesPixelArt
         }
 
         SalvarTextura($"{PastaPixelArt}/{nomeArquivo}", tex, sobrescrever);
+    }
+
+    // =========================================================================
+    // 8. CEREJEIRA (SAKURA), ÁGUA/LAVA ANIMADAS (4 FRAMES) E FX AMBIENTAIS
+    // =========================================================================
+    private static void GerarAtmosferaEFluidos(bool sobrescrever)
+    {
+        GerarArvoreCerejeira32(sobrescrever);
+        GerarDecorPetalasCaidas(sobrescrever);
+        GerarTilesFluidosAnimados(sobrescrever);
+        GerarSpritesFXFluidos(sobrescrever);
+    }
+
+    private static void GerarArvoreCerejeira32(bool sobrescrever)
+    {
+        Texture2D tex = CriarTexturaLimpa(32, 32);
+
+        Color32 contorno = new Color32(34, 20, 38, 255);
+        Color32 troncoBase = new Color32(102, 62, 46, 255);
+        Color32 troncoLuz = new Color32(138, 88, 64, 255);
+        Color32 troncoSombra = new Color32(68, 38, 30, 255);
+
+        Color32 sakuraSombra = new Color32(198, 76, 134, 255);
+        Color32 sakuraBase = new Color32(238, 126, 178, 255);
+        Color32 sakuraClaro = new Color32(252, 176, 212, 255);
+        Color32 sakuraBrilho = new Color32(255, 232, 244, 255);
+        Color32 sakuraBranco = new Color32(255, 250, 253, 255);
+
+        // Tronco lenhoso escuro com raízes suaves na base (y = 2..13)
+        FillRect(tex, 11, 2, 10, 2, troncoSombra);
+        FillRect(tex, 12, 3, 8, 2, troncoBase);
+        FillRect(tex, 13, 4, 6, 9, troncoBase);
+        FillRect(tex, 13, 4, 2, 9, troncoLuz);
+        FillRect(tex, 17, 4, 2, 9, troncoSombra);
+        // Galhos superiores entrando na copa
+        FillRect(tex, 11, 11, 3, 2, troncoSombra);
+        FillRect(tex, 18, 11, 3, 2, troncoSombra);
+        // Raízes laterais suaves
+        SetPx(tex, 10, 2, troncoSombra);
+        SetPx(tex, 21, 2, troncoSombra);
+        SetPx(tex, 11, 3, troncoLuz);
+
+        // Copa cheia em camadas orgânicas (4 lóbulos de cerejeira formando silhueta rica)
+        Vector3[] lobulos =
+        {
+            new Vector3(15.5f, 21.5f, 9.2f), // coroa central
+            new Vector3(9.5f, 17.5f, 6.4f),  // lóbulo esquerdo
+            new Vector3(21.5f, 17.5f, 6.4f), // lóbulo direito
+            new Vector3(15.5f, 15.2f, 6.8f)  // lóbulo inferior frontal
+        };
+
+        var rng = new System.Random(2026);
+        for (int y = 9; y < 31; y++)
+        {
+            for (int x = 2; x < 30; x++)
+            {
+                float melhorDist = 99f;
+                for (int i = 0; i < lobulos.Length; i++)
+                {
+                    float dx = x - lobulos[i].x;
+                    float dy = (y - lobulos[i].y) * 1.12f;
+                    float d = Mathf.Sqrt(dx * dx + dy * dy) / lobulos[i].z;
+                    if (d < melhorDist) melhorDist = d;
+                }
+
+                if (melhorDist > 1.0f) continue;
+
+                // Iluminação vinda do topo-esquerda + textura de florzinhas de cerejeira
+                float luz = ((30 - x) * 0.018f) + ((y - 10) * 0.036f) - (melhorDist * 0.25f);
+                int r = rng.Next(100);
+
+                Color32 cor;
+                if (luz > 0.72f)
+                {
+                    cor = r < 24 ? sakuraBranco : (r < 62 ? sakuraBrilho : sakuraClaro);
+                }
+                else if (luz > 0.44f)
+                {
+                    cor = r < 14 ? sakuraBrilho : (r < 56 ? sakuraClaro : sakuraBase);
+                }
+                else if (luz > 0.20f)
+                {
+                    cor = r < 18 ? sakuraClaro : (r < 72 ? sakuraBase : sakuraSombra);
+                }
+                else
+                {
+                    cor = r < 20 ? sakuraBase : sakuraSombra;
+                }
+
+                // Borda inferior um pouco mais sombreada para dar volume
+                if (y <= 12 && r < 55) cor = sakuraSombra;
+
+                SetPx(tex, x, y, cor);
+            }
+        }
+
+        // Flores brancas e rosas em destaque na copa
+        int[,] floresDestaque =
+        {
+            {11, 25}, {15, 27}, {19, 25}, {8, 19}, {13, 21}, {18, 22},
+            {22, 19}, {11, 15}, {16, 17}, {20, 15}, {14, 24}, {17, 26}
+        };
+        for (int i = 0; i < floresDestaque.GetLength(0); i++)
+        {
+            int fx = floresDestaque[i, 0];
+            int fy = floresDestaque[i, 1];
+            SetPx(tex, fx, fy, sakuraBranco);
+            SetPx(tex, fx + 1, fy, sakuraBrilho);
+        }
+
+        AplicarContorno(tex, contorno);
+
+        // 2 pétalas delicadas flutuando sob a copa
+        SetPx(tex, 6, 8, sakuraClaro);
+        SetPx(tex, 7, 8, sakuraBrilho);
+        SetPx(tex, 25, 9, sakuraClaro);
+        SetPx(tex, 24, 10, sakuraBranco);
+
+        SalvarTextura($"{PastaPixelArt}/Arvore_Primavera_Cerejeira.png", tex, sobrescrever);
+    }
+
+    private static void GerarDecorPetalasCaidas(bool sobrescrever)
+    {
+        var pal = new Dictionary<char, Color32>
+        {
+            ['.'] = new Color32(0, 0, 0, 0),
+            ['p'] = new Color32(246, 146, 192, 235),
+            ['l'] = new Color32(255, 204, 228, 240),
+            ['w'] = new Color32(255, 246, 250, 240),
+        };
+        string[] mapa =
+        {
+            "................",
+            "....pl..........",
+            "....w...........",
+            "...........lp...",
+            "............p...",
+            "..lp............",
+            "...w.....pl.....",
+            ".........l......",
+            "..............pl",
+            ".....pl.........",
+            "......w...lp....",
+            "...........w....",
+            ".pl.............",
+            ".........pw.....",
+            "................",
+            "................"
+        };
+        SalvarTexturaDeMapa(PastaPixelArt, "Decor_PetalasCaidas.png", mapa, pal, sobrescrever);
+    }
+
+    private static void GerarTilesFluidosAnimados(bool sobrescrever)
+    {
+        // Primavera — turquesa cristalino
+        GerarSequenciaFluido16("Tile_Agua_Primavera",
+            new Color32(34, 152, 206, 255), new Color32(58, 174, 224, 255),
+            new Color32(114, 208, 242, 255), new Color32(204, 244, 255, 255), false, sobrescrever);
+
+        // Verão — caribe claro tropical
+        GerarSequenciaFluido16("Tile_Agua_Verao",
+            new Color32(42, 179, 214, 255), new Color32(78, 204, 232, 255),
+            new Color32(142, 232, 248, 255), new Color32(232, 253, 255, 255), false, sobrescrever);
+
+        // Outono — azul-esverdeado crepuscular
+        GerarSequenciaFluido16("Tile_Agua_Outono",
+            new Color32(54, 138, 162, 255), new Color32(74, 162, 184, 255),
+            new Color32(118, 194, 212, 255), new Color32(188, 230, 240, 255), false, sobrescrever);
+
+        // Inverno — azul-gelo cristalino
+        GerarSequenciaFluido16("Tile_Agua_Inverno",
+            new Color32(46, 111, 163, 255), new Color32(68, 139, 194, 255),
+            new Color32(124, 186, 232, 255), new Color32(214, 240, 255, 255), false, sobrescrever);
+
+        // Vulcânica — magma incandescente fluindo
+        GerarSequenciaFluido16("Tile_Lava_Vulcanica",
+            new Color32(198, 52, 18, 255), new Color32(244, 96, 22, 255),
+            new Color32(255, 158, 38, 255), new Color32(255, 232, 92, 255), true, sobrescrever);
+    }
+
+    private static void GerarSequenciaFluido16(
+        string prefixo,
+        Color32 fundo,
+        Color32 medio,
+        Color32 crista,
+        Color32 brilho,
+        bool ehLava,
+        bool sobrescrever)
+    {
+        const int tam = 16;
+        for (int frame = 0; frame < 4; frame++)
+        {
+            Texture2D tex = CriarTexturaLimpa(tam, tam);
+            float fase = (frame / 4f) * Mathf.PI * 2f;
+
+            for (int y = 0; y < tam; y++)
+            {
+                for (int x = 0; x < tam; x++)
+                {
+                    // Coordenadas perfeitamente periódicas módulo 16 -> zero emenda entre tiles!
+                    float u = (x / (float)tam) * Mathf.PI * 2f;
+                    float v = (y / (float)tam) * Mathf.PI * 2f;
+
+                    float valor;
+                    if (ehLava)
+                    {
+                        float corrente1 = Mathf.Sin(u + Mathf.Sin(v) * 0.85f + fase);
+                        float corrente2 = Mathf.Cos(v * 2f - u + fase);
+                        float pulso = Mathf.Sin(u * 2f + v - fase);
+                        valor = (corrente1 * 0.50f) + (corrente2 * 0.32f) + (pulso * 0.18f);
+                    }
+                    else
+                    {
+                        float onda1 = Mathf.Sin(u + fase + Mathf.Sin(v * 2f) * 0.45f);
+                        float onda2 = Mathf.Cos(v * 2f + Mathf.Sin(u + fase) * 0.55f);
+                        float cintil = Mathf.Sin((u * 2f) - (v * 2f) + fase);
+                        valor = (onda1 * 0.46f) + (onda2 * 0.34f) + (cintil * 0.20f);
+                    }
+
+                    Color32 cor;
+                    if (valor > 0.68f) cor = brilho;
+                    else if (valor > 0.26f) cor = crista;
+                    else if (valor > -0.22f) cor = medio;
+                    else cor = fundo;
+
+                    tex.SetPixel(x, y, cor);
+                }
+            }
+
+            SalvarTextura($"{PastaPixelArt}/{prefixo}_{frame}.png", tex, sobrescrever);
+        }
+    }
+
+    private static void GerarSpritesFXFluidos(bool sobrescrever)
+    {
+        // --- FX_OndaAgua_0..3.png (16x16): crista sutil de espuma deslizando ---
+        var palOnda = new Dictionary<char, Color32>
+        {
+            ['.'] = new Color32(0, 0, 0, 0),
+            ['w'] = new Color32(255, 255, 255, 225),
+            ['c'] = new Color32(184, 242, 255, 165),
+        };
+        string[][] ondas =
+        {
+            new[]
+            {
+                "................","................","................","................",
+                "................","................","......cc........",".....cwwc.......",
+                "......cc........","................","................","................",
+                "................","................","................","................"
+            },
+            new[]
+            {
+                "................","................","................","................",
+                "................","................","....ccwwcc......","...cwwwwwwc.....",
+                "....cccccc......","................","................","................",
+                "................","................","................","................"
+            },
+            new[]
+            {
+                "................","................","................","................",
+                "................",".....cccc.......","...ccwwwwcc.....","..cwwccccwwc....",
+                "....cccccc......","................","................","................",
+                "................","................","................","................"
+            },
+            new[]
+            {
+                "................","................","................","................",
+                "................","................","...cc....cc.....","....cc..cc......",
+                "................","................","................","................",
+                "................","................","................","................"
+            }
+        };
+        for (int f = 0; f < 4; f++)
+            SalvarTexturaDeMapa(PastaPixelArt, $"FX_OndaAgua_{f}.png", ondas[f], palOnda, sobrescrever);
+
+        // --- FX_RespingoAgua_0..2.png (16x16): anel branco de respingo ---
+        string[][] respingos =
+        {
+            new[]
+            {
+                "................","................","................","................",
+                "................","......cc........",".....cwwc.......","....cw..wc......",
+                ".....cwwc.......","......cc........","................","................",
+                "................","................","................","................"
+            },
+            new[]
+            {
+                "................","................","................","................",
+                ".....cccc.......","...ccwwwwcc.....","..cw......wc....","..cw......wc....",
+                "...ccwwwwcc.....",".....cccc.......","................","................",
+                "................","................","................","................"
+            },
+            new[]
+            {
+                "................","................","................","....cc..cc......",
+                "..cc......cc....",".c..........c...",".c..........c...","..cc......cc....",
+                "....cc..cc......","................","................","................",
+                "................","................","................","................"
+            }
+        };
+        for (int f = 0; f < 3; f++)
+            SalvarTexturaDeMapa(PastaPixelArt, $"FX_RespingoAgua_{f}.png", respingos[f], palOnda, sobrescrever);
+
+        // --- FX_PeixeSalto.png (16x16): peixinho pixel art voltado para direita (tintável por estação) ---
+        var palPeixe = new Dictionary<char, Color32>
+        {
+            ['.'] = new Color32(0, 0, 0, 0),
+            ['k'] = new Color32(28, 34, 52, 255),
+            ['w'] = new Color32(255, 255, 255, 255),
+            ['l'] = new Color32(228, 240, 250, 255),
+            ['d'] = new Color32(174, 198, 224, 255),
+            ['e'] = new Color32(22, 24, 34, 255),
+        };
+        string[] mapaPeixe =
+        {
+            "................",
+            "................",
+            "................",
+            ".......kkk......",
+            "..kk..klllk.....",
+            ".kddkkwwwwllk...",
+            ".kddkwwwwwlwlk..",
+            "..kkdwwwwwwelwk.",
+            ".kddkwwwwwwwlwk.",
+            ".kddkkddwwwllk..",
+            "..kk..kddddlk...",
+            ".......kkkk.....",
+            "................",
+            "................",
+            "................",
+            "................"
+        };
+        SalvarTexturaDeMapa(PastaPixelArt, "FX_PeixeSalto.png", mapaPeixe, palPeixe, sobrescrever);
+
+        // --- FX_BolhaLava_0..3.png (16x16): bolha de lava inflando e estourando ---
+        var palLavaFx = new Dictionary<char, Color32>
+        {
+            ['.'] = new Color32(0, 0, 0, 0),
+            ['k'] = new Color32(126, 26, 12, 245),
+            ['o'] = new Color32(255, 118, 24, 250),
+            ['y'] = new Color32(255, 228, 78, 255),
+            ['w'] = new Color32(255, 252, 214, 255),
+        };
+        string[][] bolhas =
+        {
+            new[]
+            {
+                "................","................","................","................",
+                "................","................","......kk........",".....koook......",
+                ".....koyok......","......kkk.......","................","................",
+                "................","................","................","................"
+            },
+            new[]
+            {
+                "................","................","................","................",
+                ".....kkkk.......","....koyyok......","...koywwyok.....","...koyyyyok.....",
+                "....koooook.....",".....kkkk.......","................","................",
+                "................","................","................","................"
+            },
+            new[]
+            {
+                "................","................","................","....kkkkkk......",
+                "...koyyyyok.....","..koyw..wyok....","..koy....yok....","..koyy..yyok....",
+                "...koooooook....","....kkkkkk......","................","................",
+                "................","................","................","................"
+            },
+            new[]
+            {
+                "................","................","...y......y.....","..o........o....",
+                "......yy........","..o........o....","....y....y......",".......o........",
+                "...o......y.....","................","................","................",
+                "................","................","................","................"
+            }
+        };
+        for (int f = 0; f < 4; f++)
+            SalvarTexturaDeMapa(PastaPixelArt, $"FX_BolhaLava_{f}.png", bolhas[f], palLavaFx, sobrescrever);
+
+        // --- FX_RespingoLava.png (16x16): gota incandescente saltando ---
+        string[] mapaRespingoLava =
+        {
+            "................",
+            "................",
+            "................",
+            ".......k........",
+            "......kok.......",
+            ".....koyok......",
+            ".....koyok......",
+            "....koywyok.....",
+            "....koywyok.....",
+            ".....koyok......",
+            "......kok.......",
+            ".......k........",
+            "................",
+            "................",
+            "................",
+            "................"
+        };
+        SalvarTexturaDeMapa(PastaPixelArt, "FX_RespingoLava.png", mapaRespingoLava, palLavaFx, sobrescrever);
     }
 }

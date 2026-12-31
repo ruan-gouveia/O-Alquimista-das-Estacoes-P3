@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum TipoClimaEstacao
@@ -14,10 +15,9 @@ public class ClimaEstacao2D : MonoBehaviour
     [SerializeField] private TipoClimaEstacao _clima = TipoClimaEstacao.PrimaveraPetalas;
     [SerializeField] private bool _detectarAutomaticamente = true;
 
-    private ParticleSystem _ps;
     private Camera _cam;
-    private Material _matInstancia;
-    private Texture2D _texInstancia;
+    private readonly List<Material> _materiaisCriados = new List<Material>();
+    private readonly List<Texture2D> _texturasCriadas = new List<Texture2D>();
 
     private void Start()
     {
@@ -26,7 +26,7 @@ public class ClimaEstacao2D : MonoBehaviour
             _clima = InferirClimaAtual();
         }
         _cam = Camera.main;
-        ConstruirSistemaParticulas();
+        ConstruirCamadasClima();
         SeguirCamera();
     }
 
@@ -37,8 +37,14 @@ public class ClimaEstacao2D : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (_matInstancia != null) Destroy(_matInstancia);
-        if (_texInstancia != null) Destroy(_texInstancia);
+        for (int i = 0; i < _materiaisCriados.Count; i++)
+        {
+            if (_materiaisCriados[i] != null) Destroy(_materiaisCriados[i]);
+        }
+        for (int i = 0; i < _texturasCriadas.Count; i++)
+        {
+            if (_texturasCriadas[i] != null) Destroy(_texturasCriadas[i]);
+        }
     }
 
     public static ClimaEstacao2D GarantirNaCena(int indiceIlha1a5)
@@ -74,175 +80,196 @@ public class ClimaEstacao2D : MonoBehaviour
         if (_cam == null) return;
 
         Vector3 pos = _cam.transform.position;
-        float offsetY = _clima == TipoClimaEstacao.VulcanicaBrasas ? -6.2f : 6.4f;
-        if (_clima == TipoClimaEstacao.VeraoMotesSolares) offsetY = 0f;
-        transform.position = new Vector3(pos.x, pos.y + offsetY, 0f);
+        transform.position = new Vector3(pos.x, pos.y, 0f);
     }
 
-    private void ConstruirSistemaParticulas()
+    private void ConstruirCamadasClima()
     {
-        _ps = GetComponent<ParticleSystem>();
-        if (_ps == null) _ps = gameObject.AddComponent<ParticleSystem>();
-        _ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        switch (_clima)
+        {
+            case TipoClimaEstacao.PrimaveraPetalas:
+                // Camada fundo (mais delicada, menor, paralaxe suave) + Camada frente (pétalas de cerejeira orgânicas)
+                CriarCamada("PetalasFundo", new Vector3(0f, 6.2f, 0f), new Vector3(24f, 3f, 0.1f),
+                    CriarTexturaPetalaCerejeira(), 60, 9.5f, 5.8f, 8.8f, 0.16f, 0.23f,
+                    new Color(1f, 0.72f, 0.86f, 0.74f), new Color(1f, 0.94f, 0.97f, 0.72f),
+                    new Vector2(0.45f, 0.95f), new Vector2(-1.15f, -0.75f),
+                    true, 1.5f, 0.42f, 0.48f, 6395, 0.76f);
 
-        var main = _ps.main;
+                CriarCamada("PetalasFrente", new Vector3(0f, 6.4f, 0f), new Vector3(24f, 2.5f, 0.1f),
+                    CriarTexturaPetalaCerejeira(), 55, 8.5f, 5.2f, 7.8f, 0.24f, 0.34f,
+                    new Color(1f, 0.58f, 0.78f, 0.92f), new Color(1f, 0.96f, 0.98f, 0.90f),
+                    new Vector2(0.65f, 1.35f), new Vector2(-1.50f, -1.00f),
+                    true, 2.1f, 0.62f, 0.52f, 6405, 0.92f);
+                break;
+
+            case TipoClimaEstacao.VeraoMotesSolares:
+                // Camada 1: ondas/feixes translúcidos de calor (mormaço/miragem) subindo devagar
+                CriarCamada("OndasCalorVerao", new Vector3(0f, -1.0f, 0f), new Vector3(22f, 11f, 0.1f),
+                    CriarTexturaOndaCalor(), 48, 9.5f, 3.6f, 5.4f, 0.42f, 0.68f,
+                    new Color(1f, 0.82f, 0.42f, 0.34f), new Color(1f, 0.68f, 0.38f, 0.26f),
+                    new Vector2(-0.18f, 0.22f), new Vector2(0.65f, 1.25f),
+                    false, 0f, 0.32f, 0.75f, 6395, 0.34f);
+
+                // Camada 2: brilhos solares quentes cintilando na brisa
+                CriarCamada("BrilhosSolaresVerao", new Vector3(0f, 0f, 0f), new Vector3(22f, 12f, 0.1f),
+                    CriarTexturaPixelDiamante(), 52, 11.0f, 2.8f, 4.8f, 0.12f, 0.22f,
+                    new Color(1f, 0.92f, 0.46f, 0.84f), new Color(1f, 0.98f, 0.78f, 0.76f),
+                    new Vector2(0.25f, 0.65f), new Vector2(0.18f, 0.48f),
+                    false, 0f, 0.24f, 0.70f, 6405, 0.84f);
+                break;
+
+            case TipoClimaEstacao.OutonoFolhas:
+                CriarCamada("FolhasFundo", new Vector3(0f, 6.2f, 0f), new Vector3(24f, 3f, 0.1f),
+                    CriarTexturaFolhaOutono(), 55, 8.8f, 6.0f, 9.0f, 0.18f, 0.25f,
+                    new Color(0.95f, 0.48f, 0.16f, 0.76f), new Color(0.96f, 0.76f, 0.24f, 0.76f),
+                    new Vector2(-0.45f, 0.85f), new Vector2(-1.25f, -0.80f),
+                    true, 1.8f, 0.48f, 0.50f, 6395, 0.78f);
+
+                CriarCamada("FolhasFrente", new Vector3(0f, 6.4f, 0f), new Vector3(24f, 2.5f, 0.1f),
+                    CriarTexturaFolhaOutono(), 50, 8.0f, 5.2f, 8.0f, 0.25f, 0.35f,
+                    new Color(0.88f, 0.28f, 0.16f, 0.92f), new Color(0.98f, 0.64f, 0.18f, 0.90f),
+                    new Vector2(-0.55f, 1.15f), new Vector2(-1.55f, -1.00f),
+                    true, 2.4f, 0.65f, 0.55f, 6405, 0.92f);
+                break;
+
+            case TipoClimaEstacao.InvernoNeve:
+                // Nevasca leve/média com paralaxe (fundo menor/mais lento + frente maior/mais rápido)
+                CriarCamada("NeveFundo", new Vector3(0f, 6.2f, 0f), new Vector3(25f, 3f, 0.1f),
+                    CriarTexturaPixelFloco(), 75, 14.0f, 5.6f, 8.4f, 0.10f, 0.16f,
+                    new Color(0.82f, 0.94f, 1f, 0.74f), new Color(1f, 1f, 1f, 0.70f),
+                    new Vector2(-0.75f, -0.28f), new Vector2(-1.45f, -0.95f),
+                    false, 0f, 0.22f, 0.55f, 6395, 0.76f);
+
+                CriarCamada("NeveFrente", new Vector3(0f, 6.4f, 0f), new Vector3(25f, 2.5f, 0.1f),
+                    CriarTexturaPixelFloco(), 52, 10.5f, 4.4f, 6.6f, 0.18f, 0.26f,
+                    new Color(1f, 1f, 1f, 0.92f), new Color(0.86f, 0.96f, 1f, 0.88f),
+                    new Vector2(-1.15f, -0.55f), new Vector2(-2.25f, -1.55f),
+                    true, 1.0f, 0.32f, 0.60f, 6405, 0.92f);
+                break;
+
+            case TipoClimaEstacao.VulcanicaBrasas:
+                // Brasas incandescentes brilhantes + cinzas/fagulhas quentes subindo
+                CriarCamada("BrasasVulcanicas", new Vector3(0f, -6.2f, 0f), new Vector3(24f, 2.4f, 0.1f),
+                    CriarTexturaPixelBrasa(), 76, 15.0f, 4.0f, 6.5f, 0.12f, 0.21f,
+                    new Color(1f, 0.42f, 0.10f, 0.92f), new Color(1f, 0.86f, 0.32f, 0.90f),
+                    new Vector2(-0.45f, 0.55f), new Vector2(1.35f, 2.35f),
+                    false, 0f, 0.48f, 0.70f, 6405, 0.92f);
+
+                CriarCamada("CinzasEFagulhas", new Vector3(0f, -5.8f, 0f), new Vector3(24f, 3.0f, 0.1f),
+                    CriarTexturaPixelBrasa(), 38, 7.5f, 4.8f, 7.2f, 0.09f, 0.15f,
+                    new Color(0.28f, 0.24f, 0.28f, 0.55f), new Color(1f, 0.62f, 0.20f, 0.68f),
+                    new Vector2(-0.35f, 0.45f), new Vector2(0.85f, 1.55f),
+                    false, 0f, 0.36f, 0.60f, 6395, 0.65f);
+                break;
+        }
+    }
+
+    private void CriarCamada(
+        string nome,
+        Vector3 offsetLocal,
+        Vector3 escalaCaixa,
+        Texture2D textura,
+        int maxParticulas,
+        float taxaEmissao,
+        float vidaMin,
+        float vidaMax,
+        float tamMin,
+        float tamMax,
+        Color corA,
+        Color corB,
+        Vector2 velX,
+        Vector2 velY,
+        bool usarRotacao,
+        float velRotacao,
+        float forcaNoise,
+        float freqNoise,
+        int sortingOrder,
+        float alphaPico)
+    {
+        GameObject go = new GameObject(nome);
+        go.transform.SetParent(transform, false);
+        go.transform.localPosition = offsetLocal;
+
+        ParticleSystem ps = go.AddComponent<ParticleSystem>();
+        ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+        var main = ps.main;
         main.loop = true;
         main.prewarm = true;
         main.simulationSpace = ParticleSystemSimulationSpace.World;
         main.playOnAwake = true;
         main.gravityModifier = 0f;
+        main.maxParticles = maxParticulas;
+        main.startLifetime = new ParticleSystem.MinMaxCurve(vidaMin, vidaMax);
+        main.startSpeed = new ParticleSystem.MinMaxCurve(0.08f, 0.28f);
+        main.startSize = new ParticleSystem.MinMaxCurve(tamMin, tamMax);
+        main.startColor = new ParticleSystem.MinMaxGradient(corA, corB);
 
-        var emission = _ps.emission;
+        var emission = ps.emission;
         emission.enabled = true;
+        emission.rateOverTime = taxaEmissao;
 
-        var shape = _ps.shape;
+        var shape = ps.shape;
         shape.enabled = true;
         shape.shapeType = ParticleSystemShapeType.Box;
+        shape.scale = escalaCaixa;
 
-        var vel = _ps.velocityOverLifetime;
+        var vel = ps.velocityOverLifetime;
         vel.enabled = true;
         vel.space = ParticleSystemSimulationSpace.World;
+        vel.x = new ParticleSystem.MinMaxCurve(velX.x, velX.y);
+        vel.y = new ParticleSystem.MinMaxCurve(velY.x, velY.y);
+        vel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
 
-        var rot = _ps.rotationOverLifetime;
-        rot.enabled = false;
+        var rot = ps.rotationOverLifetime;
+        rot.enabled = usarRotacao;
+        if (usarRotacao)
+        {
+            rot.z = new ParticleSystem.MinMaxCurve(-velRotacao, velRotacao);
+        }
 
-        var noise = _ps.noise;
-        noise.enabled = false;
+        var noise = ps.noise;
+        noise.enabled = forcaNoise > 0.001f;
+        if (noise.enabled)
+        {
+            noise.strength = forcaNoise;
+            noise.frequency = freqNoise;
+            noise.separateAxes = false;
+        }
 
-        var colLife = _ps.colorOverLifetime;
+        var colLife = ps.colorOverLifetime;
         colLife.enabled = true;
-
         Gradient fade = new Gradient();
         fade.SetKeys(
             new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
             new[]
             {
                 new GradientAlphaKey(0f, 0f),
-                new GradientAlphaKey(0.82f, 0.14f),
-                new GradientAlphaKey(0.80f, 0.82f),
+                new GradientAlphaKey(alphaPico, 0.16f),
+                new GradientAlphaKey(alphaPico, 0.80f),
                 new GradientAlphaKey(0f, 1f)
             }
         );
         colLife.color = new ParticleSystem.MinMaxGradient(fade);
 
-        switch (_clima)
-        {
-            case TipoClimaEstacao.PrimaveraPetalas:
-                main.maxParticles = 40;
-                main.startLifetime = new ParticleSystem.MinMaxCurve(6.0f, 9.0f);
-                main.startSpeed = new ParticleSystem.MinMaxCurve(0.2f, 0.45f);
-                main.startSize = new ParticleSystem.MinMaxCurve(0.16f, 0.24f);
-                main.startColor = new ParticleSystem.MinMaxGradient(
-                    new Color(1f, 0.68f, 0.84f, 0.86f),
-                    new Color(1f, 0.96f, 0.98f, 0.84f)
-                );
-                emission.rateOverTime = 5.5f;
-                shape.scale = new Vector3(22f, 2f, 0.1f);
-                vel.x = new ParticleSystem.MinMaxCurve(0.55f, 1.05f);
-                vel.y = new ParticleSystem.MinMaxCurve(-1.15f, -0.75f);
-                rot.enabled = true;
-                rot.z = new ParticleSystem.MinMaxCurve(-1.2f, 1.2f);
-                noise.enabled = true;
-                noise.strength = 0.25f;
-                noise.frequency = 0.45f;
-                _texInstancia = CriarTexturaPixelPetala();
-                break;
-
-            case TipoClimaEstacao.VeraoMotesSolares:
-                main.maxParticles = 38;
-                main.startLifetime = new ParticleSystem.MinMaxCurve(3.4f, 5.5f);
-                main.startSpeed = new ParticleSystem.MinMaxCurve(0.1f, 0.3f);
-                main.startSize = new ParticleSystem.MinMaxCurve(0.12f, 0.20f);
-                main.startColor = new ParticleSystem.MinMaxGradient(
-                    new Color(1f, 0.90f, 0.42f, 0.72f),
-                    new Color(1f, 0.98f, 0.78f, 0.68f)
-                );
-                emission.rateOverTime = 7.5f;
-                shape.scale = new Vector3(20f, 11f, 0.1f);
-                vel.x = new ParticleSystem.MinMaxCurve(0.20f, 0.55f);
-                vel.y = new ParticleSystem.MinMaxCurve(0.08f, 0.28f);
-                noise.enabled = true;
-                noise.strength = 0.18f;
-                noise.frequency = 0.6f;
-                _texInstancia = CriarTexturaPixelDiamante();
-                break;
-
-            case TipoClimaEstacao.OutonoFolhas:
-                main.maxParticles = 42;
-                main.startLifetime = new ParticleSystem.MinMaxCurve(6.2f, 9.2f);
-                main.startSpeed = new ParticleSystem.MinMaxCurve(0.15f, 0.4f);
-                main.startSize = new ParticleSystem.MinMaxCurve(0.18f, 0.26f);
-                main.startColor = new ParticleSystem.MinMaxGradient(
-                    new Color(0.96f, 0.46f, 0.14f, 0.88f),
-                    new Color(0.95f, 0.74f, 0.22f, 0.88f)
-                );
-                emission.rateOverTime = 6.0f;
-                shape.scale = new Vector3(22f, 2f, 0.1f);
-                vel.x = new ParticleSystem.MinMaxCurve(-0.45f, 0.75f);
-                vel.y = new ParticleSystem.MinMaxCurve(-1.25f, -0.80f);
-                rot.enabled = true;
-                rot.z = new ParticleSystem.MinMaxCurve(-1.8f, 1.8f);
-                noise.enabled = true;
-                noise.strength = 0.45f;
-                noise.frequency = 0.5f;
-                _texInstancia = CriarTexturaPixelFolha();
-                break;
-
-            case TipoClimaEstacao.InvernoNeve:
-                main.maxParticles = 54;
-                main.startLifetime = new ParticleSystem.MinMaxCurve(5.5f, 8.2f);
-                main.startSpeed = new ParticleSystem.MinMaxCurve(0.15f, 0.35f);
-                main.startSize = new ParticleSystem.MinMaxCurve(0.11f, 0.19f);
-                main.startColor = new ParticleSystem.MinMaxGradient(
-                    new Color(1f, 1f, 1f, 0.88f),
-                    new Color(0.76f, 0.92f, 1f, 0.82f)
-                );
-                emission.rateOverTime = 9.5f;
-                shape.scale = new Vector3(23f, 2f, 0.1f);
-                vel.x = new ParticleSystem.MinMaxCurve(-0.75f, -0.25f);
-                vel.y = new ParticleSystem.MinMaxCurve(-1.65f, -1.05f);
-                noise.enabled = true;
-                noise.strength = 0.22f;
-                noise.frequency = 0.55f;
-                _texInstancia = CriarTexturaPixelFloco();
-                break;
-
-            case TipoClimaEstacao.VulcanicaBrasas:
-                main.maxParticles = 48;
-                main.startLifetime = new ParticleSystem.MinMaxCurve(4.2f, 6.8f);
-                main.startSpeed = new ParticleSystem.MinMaxCurve(0.2f, 0.5f);
-                main.startSize = new ParticleSystem.MinMaxCurve(0.11f, 0.18f);
-                main.startColor = new ParticleSystem.MinMaxGradient(
-                    new Color(1f, 0.44f, 0.12f, 0.88f),
-                    new Color(1f, 0.85f, 0.30f, 0.86f)
-                );
-                emission.rateOverTime = 8.5f;
-                shape.scale = new Vector3(22f, 1.8f, 0.1f);
-                vel.x = new ParticleSystem.MinMaxCurve(-0.35f, 0.45f);
-                vel.y = new ParticleSystem.MinMaxCurve(1.15f, 1.95f);
-                noise.enabled = true;
-                noise.strength = 0.38f;
-                noise.frequency = 0.65f;
-                _texInstancia = CriarTexturaPixelBrasa();
-                break;
-        }
-
-        ParticleSystemRenderer r = _ps.GetComponent<ParticleSystemRenderer>();
+        ParticleSystemRenderer r = ps.GetComponent<ParticleSystemRenderer>();
         if (r != null)
         {
             Shader sh = Shader.Find("Sprites/Default");
             if (sh == null) sh = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default");
-            _matInstancia = new Material(sh);
-            if (_texInstancia != null)
+            Material mat = new Material(sh);
+            if (textura != null)
             {
-                _matInstancia.mainTexture = _texInstancia;
+                mat.mainTexture = textura;
+                _texturasCriadas.Add(textura);
             }
-            r.material = _matInstancia;
+            _materiaisCriados.Add(mat);
+            r.material = mat;
             r.sortingLayerName = "Default";
-            r.sortingOrder = 6400;
+            r.sortingOrder = sortingOrder;
         }
 
-        _ps.Play();
+        ps.Play();
     }
 
     private static Texture2D CriarTexturaDeMapa(string[] mapa)
@@ -262,7 +289,8 @@ public class ClimaEstacao2D : MonoBehaviour
                 Color32 cor = c switch
                 {
                     '#' => new Color32(255, 255, 255, 255),
-                    '+' => new Color32(255, 255, 255, 190),
+                    '+' => new Color32(255, 240, 245, 200),
+                    '-' => new Color32(255, 230, 236, 120),
                     _ => new Color32(0, 0, 0, 0)
                 };
                 tex.SetPixel(x, y, cor);
@@ -272,16 +300,38 @@ public class ClimaEstacao2D : MonoBehaviour
         return tex;
     }
 
-    private static Texture2D CriarTexturaPixelPetala() => CriarTexturaDeMapa(new[]
+    // Pétala orgânica assimétrica de cerejeira (gota/coração fino levemente curvado)
+    private static Texture2D CriarTexturaPetalaCerejeira() => CriarTexturaDeMapa(new[]
     {
-        "..++....",
-        ".####...",
-        "######..",
-        "######+.",
-        ".#####..",
-        "..###...",
-        "...+....",
-        "........"
+        "....++..+.",
+        "...####+#.",
+        "..#######.",
+        ".########.",
+        ".#######+.",
+        "..######..",
+        "...####...",
+        "....##+...",
+        ".....+....",
+        ".........."
+    });
+
+    // Feixe fino e ondulado de calor/miragem ascendente para o Verão
+    private static Texture2D CriarTexturaOndaCalor() => CriarTexturaDeMapa(new[]
+    {
+        "..-...",
+        "..+...",
+        ".+#...",
+        ".+#...",
+        "..#+..",
+        "..#+..",
+        "...#+.",
+        "...#+.",
+        "..#+..",
+        "..#+..",
+        ".+#...",
+        ".+#...",
+        "..+...",
+        "..-..."
     });
 
     private static Texture2D CriarTexturaPixelDiamante() => CriarTexturaDeMapa(new[]
@@ -296,16 +346,19 @@ public class ClimaEstacao2D : MonoBehaviour
         "........"
     });
 
-    private static Texture2D CriarTexturaPixelFolha() => CriarTexturaDeMapa(new[]
+    // Folha de outono recortada em pixel art
+    private static Texture2D CriarTexturaFolhaOutono() => CriarTexturaDeMapa(new[]
     {
-        "....++..",
-        "...###..",
-        "..####..",
-        ".#####..",
-        "#####...",
-        ".###....",
-        "+#......",
-        "........"
+        ".....+....",
+        "....###...",
+        "..+#####..",
+        ".########.",
+        ".#######+.",
+        "..######..",
+        "...####...",
+        "..+#+.....",
+        ".+........",
+        ".........."
     });
 
     private static Texture2D CriarTexturaPixelFloco() => CriarTexturaDeMapa(new[]
