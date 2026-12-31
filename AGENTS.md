@@ -4,6 +4,7 @@ Este arquivo define as regras arquiteturais e de fluxo de trabalho que qualquer 
 
 ## 1. Arquitetura e Tecnologias do Jogo
 - **Gênero e Renderização:** O jogo é **2D Top-Down (URP)**.
+- **Padrão Visual Pixel Art (Trilha 3):** Referência visual detalhada em **`32 PPU`** (`32x32` por unidade de mundo em terrenos/fluidos, zero mixels, `FilterMode.Point`, `mipmapEnabled = false`, `TextureCompression.Uncompressed`).
 - **Física e Input:** Utiliza **Física 2D** (`Rigidbody2D`, `Collider2D`, `OnTriggerEnter2D`) e o **Input System novo** (`UnityEngine.InputSystem`).
 - **Organização de Código:** Todos os scripts C# devem ficar em `Assets/Scripts/` e seguir os padrões de projeto:
   - **Singleton:** Para Managers globais (ex.: `GameManager`, `SeasonManager`, `AudioManager`).
@@ -24,8 +25,11 @@ Este arquivo define as regras arquiteturais e de fluxo de trabalho que qualquer 
   - **Antes de iniciar qualquer tarefa:** verifique se a working tree está limpa (`git status`), sincronize a `main` (`git checkout main && git pull`) e crie uma branch específica para a etapa usando o padrão `feat/<nome-da-etapa>` (ou `fix/<nome>`, `art/<nome>`).
   - Se existir uma Issue correspondente no GitHub (verificar via `gh issue list`), vincule a branch à issue com `gh issue develop <numero> --checkout`.
   - **Durante a etapa:** trabalhe apenas nessa branch.
+- **Commits Atômicos e Lógicos (Regra Obrigatória):**
+  - Todos os commits devem ser **atômicos e separados por passos lógicos** (ex.: documentação/regras em um commit, código/gerador de sprites e tiles em outro, aplicação em cenas/prefabs em outro, atualização de `docs/ESTADO.md` em outro).
+  - **Nunca** agrupe mudanças de naturezas diferentes em um único commit gigante.
 - **Fim de Tarefa e Pull Request:** Ao concluir cada etapa:
   1. Salvar a cena ativa na Unity via MCP.
   2. Atualizar `docs/ESTADO.md` (mantendo-o enxuto, até 60 linhas).
-  3. Fazer o `git commit` com mensagem descritiva.
+  3. Fazer commits lógicos e descritivos seguindo a regra de atomicidade acima.
   4. **Sempre perguntar ao usuário** antes de rodar `git push -u origin <branch>` e abrir o Pull Request via `gh pr create --base main` (com título claro e resumo do que foi feito e testado).
